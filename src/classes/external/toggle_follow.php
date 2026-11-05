@@ -77,6 +77,15 @@ class toggle_follow extends external_api {
         $context = context_system::instance();
         self::validate_context($context);
         require_capability('local/chuspasocial:follow', $context);
+        // --- INICIO DE VALIDACIONES DEFENSIVAS ---
+        if ($component === 'user') {
+            if ((int)$USER->id === (int)$itemid) {
+                throw new invalid_parameter_exception('No puedes seguirte a ti mismo.');
+            }
+            $DB->get_record('user', ['id' => $itemid, 'deleted' => 0], '*', MUST_EXIST);
+        }
+        // --- FIN DE VALIDACIONES DEFENSIVAS ---
+
 
         $following = $DB->record_exists('local_chuspasocial_follow', [
             'userid' => $USER->id,
