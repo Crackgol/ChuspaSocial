@@ -1,0 +1,19 @@
+{
+  "name": "ChuspaSocial - PHP 8.2 para Moodle 4.5",
+  "image": "mcr.microsoft.com/devcontainers/php:1-8.2-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "ValeryanM.vscode-phpsab",
+        "EditorConfig.EditorConfig"
+      ]
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends libicu-dev libzip-dev libpng-dev libfreetype6-dev libjpeg62-turbo-dev libxml2-dev && sudo docker-php-ext-configure gd --with-freetype --with-jpeg && sudo docker-php-ext-install -j\"$(nproc)\" gd intl zip mysqli soap && php -v && composer -V && node -v && echo 'Listo. Este contenedor aporta PHP 8.2, Composer 2 y Node 20; Moodle 4.5 y MariaDB se levantan con el docker-compose.yml del proyecto.'"
+}
