@@ -28,7 +28,7 @@ La concurrencia es una hipótesis de diseño, no una garantía de rendimiento. L
 ## 3. Dimensionamiento inicial
 
 | Estudiantes | Concurrencia de planificación | Servidores de aplicación | Base de datos | Volumen de BD inicial | Capacidad inicial de moodledata para archivos |
-|---:|---:|---|---|---:|---:|
+| ---: | ---: | --- | --- | ---: | ---: |
 | 500 | 25–50 | 2 vCPU / 8 GB RAM | 2 vCPU / 8 GB RAM | 100 GB SSD | 100 GB |
 | 2.000 | 100–200 | 4 vCPU / 16 GB RAM | 4 vCPU / 16 GB RAM | 250 GB SSD | 250 GB |
 | 10.000 | 500–1.000 | 2 nodos de aplicación de 8 vCPU / 16 GB RAM cada uno | 8 vCPU / 32 GB RAM | 500 GB SSD | 1 TB |
@@ -47,7 +47,7 @@ Fórmula de planificación:
 `Estudiantes × 2 imágenes/mes × 1,5 MB × 12 meses × 2 de margen`
 
 | Estudiantes | Imágenes teóricas por año | Espacio estimado con margen | Volumen recomendado |
-|---:|---:|---:|---:|
+| ---: | ---: | ---: | ---: |
 | 500 | 12.000 | 36 GB | 100 GB |
 | 2.000 | 48.000 | 144 GB | 250 GB |
 | 10.000 | 240.000 | 720 GB | 1 TB |
@@ -61,7 +61,7 @@ El margen cubre crecimiento y espacio libre, pero no reemplaza las copias de seg
 Presupuesto orientativo mensual para una arquitectura con cómputo web y de base de datos separados, discos persistentes, almacenamiento de archivos, copias de seguridad y una asignación moderada de tráfico de salida.
 
 | Estudiantes | AWS estimado | Google Cloud estimado | Azure estimado |
-|---:|---:|---:|---:|
+| ---: | ---: | ---: | ---: |
 | 500 | USD 180–300/mes | USD 160–290/mes | USD 180–320/mes |
 | 2.000 | USD 350–600/mes | USD 320–580/mes | USD 350–630/mes |
 | 10.000 | USD 900–1.600/mes | USD 800–1.500/mes | USD 900–1.700/mes |
@@ -81,7 +81,7 @@ Son bandas de presupuesto, no tarifas fijas ni equivalencias exactas de instanci
 El costo on-premise se presenta como costo total de propiedad mensual equivalente: inversión de hardware amortizada en 36 meses más energía, refrigeración, UPS, repuestos y operación básica. No incluye salarios completos del equipo de infraestructura, obra civil ni ampliaciones de conectividad del campus.
 
 | Estudiantes | Inversión inicial de referencia | Amortización mensual (36 meses) | Operación y mantenimiento mensual | Costo mensual equivalente |
-|---:|---:|---:|---:|---:|
+| ---: | ---: | ---: | ---: | ---: |
 | 500 | USD 6.000–9.000 | USD 167–250 | USD 100–150 | USD 267–400 |
 | 2.000 | USD 12.000–20.000 | USD 333–556 | USD 150–250 | USD 483–806 |
 | 10.000 | USD 30.000–50.000 | USD 833–1.389 | USD 300–500 | USD 1.133–1.889 |
@@ -134,7 +134,7 @@ No se recomienda elegir proveedor solo por el precio de CPU. Se debe comparar el
 Antes de pasar a producción, ejecutar pruebas con la concurrencia objetivo y medir:
 
 | Área | Métrica | Criterio inicial de revisión |
-|---|---|---|
+| --- | --- | --- |
 | Aplicación | CPU y memoria por nodo | Evitar saturación sostenida y swapping |
 | Web | Latencia p95 del Dashboard y muro | Definir SLO institucional; investigar aumentos en hora pico |
 | Base de datos | Conexiones, consultas lentas y locks | Sin crecimiento continuo de cola ni locks prolongados |
@@ -156,15 +156,14 @@ La recomendación final debe basarse en pruebas de carga y en el costo total de 
 
 Consultadas el **3 de diciembre de 2026**:
 
-1. AWS, tipos y precios de instancias T3: https://aws.amazon.com/ec2/instance-types/t3/
-2. AWS, precios bajo demanda y servicios asociados: https://aws.amazon.com/ec2/pricing/on-demand/
-3. AWS, precios de S3: https://aws.amazon.com/s3/pricing/
-4. Google Cloud, máquinas de propósito general E2: https://cloud.google.com/products/compute/pricing/general-purpose
-5. Google Cloud, precios de Cloud Storage: https://cloud.google.com/storage/pricing
-6. Microsoft Azure, precios de máquinas virtuales Linux: https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/
-7. Microsoft Azure, precios de Blob Storage: https://azure.microsoft.com/en-us/pricing/details/storage/blobs/
-8. Moodle 4.5, requisitos de servidor y base de datos: https://moodledev.io/general/releases/4.5
-9. MoodleDocs, recomendaciones de rendimiento: https://docs.moodle.org/400/en/Performance_recommendations
+1. AWS, tipos y precios de instancias T3: <https://aws.amazon.com/ec2/instance-types/t3/>
+2. AWS, precios bajo demanda y servicios asociados: <https://aws.amazon.com/ec2/pricing/on-demand/>
+3. AWS, precios de S3: <https://aws.amazon.com/s3/pricing/>
+4. Google Cloud, máquinas de propósito general E2: <https://cloud.google.com/products/compute/pricing/general-purpose>
+5. Google Cloud, precios de Cloud Storage: <https://cloud.google.com/storage/pricing>
+6. Microsoft Azure, precios de máquinas virtuales Linux: <https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/>
+7. Microsoft Azure, precios de Blob Storage: <https://azure.microsoft.com/en-us/pricing/details/storage/blobs/>
+8. Moodle 4.5, requisitos de servidor y base de datos: <https://moodledev.io/general/releases/4.5>
 
 ## 9. Limitaciones
 
