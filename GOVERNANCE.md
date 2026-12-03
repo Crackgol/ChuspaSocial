@@ -100,7 +100,7 @@ Mientras ChuspaSocial declare soporte para Moodle 4.5:
 - No se debe confundir el soporte de seguridad de Moodle con la disponibilidad de correcciones generales del núcleo.
 - Se deben revisar periódicamente los avisos de seguridad y las notas de actualización de Moodle.
 
-Fuente oficial: https://moodledev.io/general/releases
+Fuente oficial: <https://moodledev.io/general/releases>
 
 ### 6.3 Evaluación de nuevas versiones LTS
 
@@ -120,7 +120,7 @@ Moodle 5.3 fue publicada como LTS el 5 de octubre de 2026. Su incorporación deb
 La matriz mínima que debe mantenerse actualizada es:
 
 | Rama de Moodle | Estado para ChuspaSocial | Requisito |
-|---|---|---|
+| --- | --- | --- |
 | 4.5.x | Soportada según metadatos actuales | Probar la última actualización disponible |
 | 5.3.x LTS | Pendiente de evaluación | Pruebas completas y actualización explícita de metadatos |
 | Otras ramas | No declaradas como soportadas | Evaluación y aprobación antes de anunciarlas |
@@ -145,5 +145,5 @@ Cualquier persona puede proponer cambios mediante un issue o pull request. Las m
 - [Contribuir a ChuspaSocial](CONTRIBUTING.md)
 - [Responsables por rutas (CODEOWNERS)](.github/CODEOWNERS)
 - [Registro de decisiones arquitectónicas](docs/adr/README.md)
-- [Versiones y calendario oficial de Moodle](https://moodledev.io/general/releases)
-- [Documentación para desarrolladores de Moodle 4.5](https://moodledev.io/docs/4.5)
+- [Versiones y calendario oficial de Moodle](<https://moodledev.io/general/releases>)
+- [Documentación para desarrolladores de Moodle 4.5](<https://moodledev.io/docs/4.5>)
