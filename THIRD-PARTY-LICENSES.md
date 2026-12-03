@@ -20,7 +20,7 @@
 ### 2.1. Evidencia en el repositorio
 
 | Archivo o metadato | Declaración observada | Evaluación |
-|---|---|---|
+| --- | --- | --- |
 | `LICENSE` | GNU General Public License, versión 3 | Licencia principal del repositorio |
 | `src/README.md` | GNU General Public License v3.0 | Coherente con LICENSE |
 | `src/version.php` | GPL v3 o posterior | Coherente con LICENSE |
@@ -61,7 +61,7 @@ PHP es un requisito de plataforma, no una librería de terceros que se distribuy
 El paquete `moodlehq/moodle-cs` publica licencia **GPL-2.0-or-later** y requiere, entre otros, los siguientes paquetes:
 
 | Paquete | Función | Licencia publicada | Relación con GPL-3.0-or-later |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `moodlehq/moodle-cs` | Reglas de estilo Moodle para PHP_CodeSniffer | GPL-2.0-or-later | Compatible: permite elegir GPL v3 o posterior |
 | `dealerdirect/phpcodesniffer-composer-installer` | Registra estándares de PHP_CodeSniffer instalados por Composer | MIT | Compatible; conservar aviso y licencia |
 | `squizlabs/php_codesniffer` | Analiza estilo y convenciones del código | BSD-3-Clause | Compatible; conservar aviso y condiciones |
@@ -139,7 +139,7 @@ Antes de añadir una dependencia, imagen, icono, fuente, plantilla o fragmento d
 ## 6. Hallazgos y acciones recomendadas
 
 | Prioridad | Hallazgo | Acción |
-|---|---|---|
+| --- | --- | --- |
 | Alta | `composer.json` declara MIT, mientras `LICENSE` y el plugin declaran GPL-3.0 | Abrir un issue separado para corregir el metadato Composer tras aprobación de mantenedores |
 | Media | No hay `composer.lock` en la rama revisada | Generar lockfile si se desea reproducibilidad y auditoría exacta del árbol |
 | Media | El SVG de `src/pix/icon.svg` no incluye atribución/licencia | Confirmar autoría o sustituir por asset con procedencia verificable |
@@ -153,14 +153,14 @@ Antes de añadir una dependencia, imagen, icono, fuente, plantilla o fragmento d
 Consultadas el **3 de diciembre de 2026**:
 
 1. Licencia del repositorio ChuspaSocial: `LICENSE` y `composer.json` de la rama `dev`.
-2. Moodle — licencia y licenciamiento de plugins: https://moodledev.io/general/license
-3. Moodle — checklist de contribución de plugins, apartado Licensing: https://moodledev.io/general/community/plugincontribution/checklist
-4. Packagist — moodlehq/moodle-cs: https://packagist.org/packages/moodlehq/moodle-cs
-5. Packagist — Composer Installer: https://packagist.org/packages/dealerdirect/phpcodesniffer-composer-installer
-6. Packagist — PHP_CodeSniffer: https://packagist.org/packages/squizlabs/php_codesniffer
-7. Packagist — PHPCSExtra: https://packagist.org/packages/phpcsstandards/phpcsextra
-8. Packagist — PHPCSUtils: https://packagist.org/packages/phpcsstandards/phpcsutils
-9. GNU — preguntas frecuentes sobre compatibilidad de licencias GPL: https://www.gnu.org/licenses/gpl-faq.html
+2. Moodle — licencia y licenciamiento de plugins: <https://moodledev.io/general/license>
+3. Moodle — checklist de contribución de plugins, apartado Licensing: <https://moodledev.io/general/community/plugincontribution/checklist>
+4. Packagist — moodlehq/moodle-cs: <https://packagist.org/packages/moodlehq/moodle-cs>
+5. Packagist — Composer Installer: <https://packagist.org/packages/dealerdirect/phpcodesniffer-composer-installer>
+6. Packagist — PHP_CodeSniffer: <https://packagist.org/packages/squizlabs/php_codesniffer>
+7. Packagist — PHPCSExtra: <https://packagist.org/packages/phpcsstandards/phpcsextra>
+8. Packagist — PHPCSUtils: <https://packagist.org/packages/phpcsstandards/phpcsutils>
+9. GNU — preguntas frecuentes sobre compatibilidad de licencias GPL: <https://www.gnu.org/licenses/gpl-faq.html>
 
 ## 8. Alcance y limitaciones de la auditoría
 
