@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sis-inf/ChuspaSocial/blob/dev/data/schemas/exportacion_analitica.schema.json",
+  "title": "Exportación analítica de ChuspaSocial sin PII",
+  "description": "Contrato para los datasets que salen de ChuspaSocial hacia notebooks o herramientas de BI. Solo admite métricas agregadas e interacciones con identificadores seudonimizados (SHA-256 en hexadecimal). Cualquier campo no declarado, y en particular los datos personales (email, username, firstname, lastname, ip), es rechazado.",
+  "type": "object",
+  "additionalProperties": false,
+  "propertyNames": { "$ref": "#/$defs/nombre_campo_permitido" },
+  "required": ["version_esquema", "tipo", "generado_en", "registros"],
+  "properties": {
+    "version_esquema": {
+      "description": "Versión del contrato con la que se generó el archivo.",
+      "const": "1.0.0"
+    },
+    "tipo": {
+      "description": "Tipo de exportación: métricas agregadas o interacciones anonimizadas.",
+      "enum": ["agregada", "interaccion"]
+    },
+    "generado_en": {
+      "description": "Fecha y hora UTC de generación del archivo.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "registros": {
+      "description": "Filas del dataset. Su forma depende de 'tipo'.",
+      "type": "array"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "tipo": { "const": "agregada" } } },
+      "then": { "properties": { "registros": { "items": { "$ref": "#/$defs/metrica_agregada" } } } }
+    },
+    {
+      "if": { "properties": { "tipo": { "const": "interaccion" } } },
+      "then": { "properties": { "registros": { "items": { "$ref": "#/$defs/interaccion_anonimizada" } } } }
+    }
+  ],
+  "$defs": {
+    "nombre_campo_permitido": {
+      "description": "Nombres de campo que identifican directamente a una persona. Están prohibidos en cualquier nivel del documento.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "not": {
+        "enum": [
+          "email",
+          "username",
+          "firstname",
+          "lastname",
+          "fullname",
+          "ip",
+          "lastip",
+          "idnumber",
+          "userid"
+        ]
+      }
+    },
+    "id_seudonimizado": {
+      "description": "Identificador seudonimizado: hash SHA-256 con sal, en hexadecimal en minúsculas.",
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "fecha": {
+      "description": "Fecha sin hora (AAAA-MM-DD).",
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "metrica_agregada": {
+      "description": "Valor agregado de una métrica en un periodo, sin datos de personas.",
+      "type": "object",
+      "additionalProperties": false,
+      "propertyNames": { "$ref": "#/$defs/nombre_campo_permitido" },
+      "required": ["metrica", "periodo_inicio", "periodo_fin", "valor"],
+      "properties": {
+        "metrica": {
+          "description": "Métrica de data/analysis/ a la que pertenece el valor.",
+          "enum": [
+            "comentarios_por_hora",
+            "listings_por_categoria",
+            "publicaciones_por_materia",
+            "reacciones_por_post",
+            "resumen_actividad_mensual",
+            "tags_mas_usados",
+            "tasa_vendidos",
+            "usuarios_activos"
+          ]
+        },
+        "periodo_inicio": { "$ref": "#/$defs/fecha" },
+        "periodo_fin": { "$ref": "#/$defs/fecha" },
+        "dimensiones": {
+          "description": "Valores de agrupación (materia, etiqueta, hora, etc.). Nunca datos de personas.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/nombre_campo_permitido" },
+          "additionalProperties": {
+            "type": ["string", "integer"],
+            "maxLength": 100
+          }
+        },
+        "valor": {
+          "description": "Resultado numérico de la métrica (conteo o tasa).",
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "interaccion_anonimizada": {
+      "description": "Una interacción individual con el autor y el objeto seudonimizados.",
+      "type": "object",
+      "additionalProperties": false,
+      "propertyNames": { "$ref": "#/$defs/nombre_campo_permitido" },
+      "required": ["usuario_hash", "objeto_hash", "tipo_interaccion", "fecha"],
+      "properties": {
+        "usuario_hash": { "$ref": "#/$defs/id_seudonimizado" },
+        "objeto_hash": { "$ref": "#/$defs/id_seudonimizado" },
+        "tipo_interaccion": {
+          "enum": ["publicacion", "comentario", "reaccion", "seguimiento", "reporte"]
+        },
+        "fecha": { "$ref": "#/$defs/fecha" },
+        "hora": {
+          "description": "Hora del día (0 a 23), sin minutos ni segundos.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 23
+        },
+        "courseid": {
+          "description": "Identificador del curso donde ocurrió la interacción.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "version_esquema": "1.0.0",
+      "tipo": "agregada",
+      "generado_en": "2026-10-15T12:00:00Z",
+      "registros": [
+        {
+          "metrica": "publicaciones_por_materia",
+          "periodo_inicio": "2026-10-08",
+          "periodo_fin": "2026-10-14",
+          "dimensiones": { "courseid": 2, "materia": "INF-111" },
+          "valor": 45
+        },
+        {
+          "metrica": "tasa_vendidos",
+          "periodo_inicio": "2026-09-01",
+          "periodo_fin": "2026-09-30",
+          "valor": 0.6
+        }
+      ]
+    },
+    {
+      "version_esquema": "1.0.0",
+      "tipo": "interaccion",
+      "generado_en": "2026-10-15T12:00:00Z",
+      "registros": [
+        {
+          "usuario_hash": "00496d4b5a338ee15cb4f0cd09fb9125cac5e05a40c3fc62675faf95f92b3414",
+          "objeto_hash": "5a2b7f0f75559a719bb954b9011810d53d3a7893f08da0de62860e77555d4924",
+          "tipo_interaccion": "comentario",
+          "fecha": "2026-10-14",
+          "hora": 18,
+          "courseid": 2
+        },
+        {
+          "usuario_hash": "97a426838170bdeaef9bea2deec1a7b29ce1beead5633a822cdbc993c23b9220",
+          "objeto_hash": "2e462ac142e30714e6c9903486d268255072c835d5da26d6be28ee6f58a8b10d",
+          "tipo_interaccion": "reaccion",
+          "fecha": "2026-10-14"
+        }
+      ]
+    }
+  ]
+}
