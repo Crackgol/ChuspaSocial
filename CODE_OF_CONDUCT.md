@@ -61,9 +61,9 @@ Este código se aplica a:
 Si observas o experimentas una conducta inaceptable:
 
 1. Registra la información necesaria para describir el incidente: contexto, fecha aproximada, enlace y personas involucradas, cuando corresponda.
-2. Comunica el caso de forma privada a las personas mantenedoras del proyecto mediante el canal institucional o de contacto privado que estas hayan indicado.
-3. Si el incidente ocurre dentro de Moodle, también puedes utilizar la función de reporte disponible en la plataforma para que el equipo administrador evalúe el contenido.
-4. No publiques datos personales ni evidencias sensibles en un issue, pull request o discusión pública.
+2. Para incidentes ocurridos dentro de Moodle, utiliza la función de reporte de contenido disponible en la plataforma. Si se trata de una conducta que requiere atención de las personas responsables, envía además un mensaje privado al administrador de Moodle o a la persona mantenedora designada por la institución.
+3. Para incidentes relacionados con GitHub, no publiques datos personales ni evidencias sensibles en un issue, pull request o discusión pública. Solicita al docente, administrador del repositorio o responsable institucional que te facilite el contacto privado de la persona mantenedora encargada de recibir el reporte.
+4. Si no conoces quién es la persona responsable, solicita esa información de forma privada al administrador de la plataforma o al responsable académico del curso.
 5. Colabora con la revisión únicamente en la medida necesaria y evita difundir el reporte.
 
 Los reportes deben tratarse con confidencialidad razonable. La información se compartirá únicamente con quienes necesiten intervenir en la evaluación y respuesta. No se garantiza anonimato absoluto cuando sea necesario aclarar los hechos o cumplir obligaciones institucionales.
@@ -92,4 +92,4 @@ Las personas mantenedoras deben explicar las normas, atender los reportes de bue
 
 ## Atribución
 
-Este documento está adaptado para ChuspaSocial tomando como referencia **Contributor Covenant, versión 2.1**: <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html.>
+Este documento está adaptado para ChuspaSocial tomando como referencia **Contributor Covenant, versión 2.1**: <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>
