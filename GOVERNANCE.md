@@ -49,14 +49,14 @@ Los roles describen responsabilidades; no conceden permisos automáticamente. Lo
 
 La organización propietaria y las personas con permisos administrativos definen los permisos, las reglas de protección de ramas, los responsables oficiales y las decisiones institucionales. El archivo [CODEOWNERS](.github/CODEOWNERS) identifica actualmente equipos de revisión; sus comentarios indican que algunos nombres de equipo son marcadores pendientes de ajuste institucional.
 
-## 4. Flujo de decisiones
+## 4. Flujo de decisiones y contribuciones
 
 1. **Propuesta:** una necesidad se registra mediante un issue con contexto, alcance y criterios de aceptación.
 2. **Análisis:** contribuidores, revisores y mantenedores comentan alternativas, riesgos y dependencias.
-3. **Implementación:** el trabajo aprobado se realiza en una rama independiente creada desde dev, conforme a CONTRIBUTING.md.
-4. **Revisión:** el pull request se dirige a dev, vincula el issue y pasa las verificaciones aplicables.
-5. **Aprobación:** una persona con responsabilidad de mantenimiento confirma que se cumplen los criterios y que no quedan observaciones bloqueantes.
-6. **Integración:** el cambio se fusiona de acuerdo con las reglas del repositorio. Las contribuciones no deben publicarse directamente en main.
+3. **Implementación:** el trabajo aprobado se realiza en una rama independiente creada desde `dev`, conforme a [CONTRIBUTING.md](CONTRIBUTING.md). No se debe trabajar directamente sobre `main` ni `dev`.
+4. **Pull request:** cada contribución debe abrir un pull request dirigido a `dev` e incluir la referencia obligatoria al issue mediante la expresión `Closes #N`, reemplazando `N` por el número correspondiente.
+5. **Revisión y CI:** todo pull request requiere al menos una revisión y debe completar satisfactoriamente las verificaciones de Integración Continua (CI) antes de poder integrarse. Las observaciones solicitadas deben resolverse y verificarse antes del merge.
+6. **Integración:** únicamente una persona autorizada debe realizar el merge, una vez cumplidas la revisión obligatoria y la aprobación del CI. Está prohibido hacer push directo a `main` o `dev`; los cambios deben ingresar mediante pull requests.
 7. **Seguimiento:** los cambios relevantes se reflejan en la documentación, pruebas y notas de versión que correspondan.
 
 Cuando no exista consenso, las personas mantenedoras decidirán después de considerar los argumentos técnicos y el impacto para el proyecto. Las decisiones que afecten la arquitectura, seguridad, datos, dependencias o compatibilidad deben dejar una justificación verificable.
@@ -73,7 +73,7 @@ Se debe considerar un ADR, entre otros casos, cuando una decisión:
 - Afecte la seguridad, privacidad, escalabilidad o compatibilidad.
 - Revierta o sustituya una decisión arquitectónica anterior.
 
-Cada ADR debe indicar contexto, decisión, alternativas consideradas, consecuencias y estado. Los estados recomendados son **Propuesto**, **Aceptado**, **Rechazado**, **Obsoleto** o **Sustituido**. Un ADR aceptado no se elimina cuando cambia la decisión: se actualiza su estado y se enlaza el ADR que lo sustituye.
+Cada ADR debe indicar contexto, decisión, alternativas consideradas, consecuencias y estado. Los estados recomendados son **Propuesto**, **Aceptado**, **Rechazado**, **Obsoleto** o **Reemplazado**. Un ADR aceptado no se elimina cuando cambia la decisión: se actualiza su estado y se enlaza el ADR que lo reemplaza.
 
 Las correcciones editoriales menores no requieren un ADR.
 
@@ -129,8 +129,10 @@ La matriz describe la declaración del proyecto, no una garantía de que cada co
 
 ## 7. Calidad, seguridad y publicaciones
 
-- Los pull requests deben dirigirse a dev y cumplir las reglas de [CONTRIBUTING.md](CONTRIBUTING.md).
-- Las pruebas automatizadas y verificaciones de estilo disponibles deben ejecutarse antes de integrar cambios.
+- Todo pull request debe dirigirse a `dev` e incluir la referencia obligatoria `Closes #N`, de acuerdo con [CONTRIBUTING.md](CONTRIBUTING.md).
+- Está prohibido realizar push directo a las ramas protegidas `main` y `dev`; las contribuciones deben enviarse mediante ramas de trabajo y pull requests.
+- Cada pull request requiere al menos una revisión y la aprobación satisfactoria del CI antes del merge.
+- Las observaciones de revisión deben resolverse antes de solicitar la integración del cambio.
 - Los cambios de base de datos requieren especial atención a instalación, actualización y conservación de datos.
 - No se deben incluir credenciales, datos personales ni información sensible en commits, issues o registros públicos.
 - Los problemas de seguridad no deben divulgarse públicamente antes de que las personas responsables puedan evaluarlos y coordinar una corrección.
