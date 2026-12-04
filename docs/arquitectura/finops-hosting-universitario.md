@@ -74,6 +74,32 @@ Son bandas de presupuesto, no tarifas fijas ni equivalencias exactas de instanci
 - Google Cloud publica e2-standard-2 (2 vCPU, 8 GiB) a aproximadamente USD 0,0670/h y e2-standard-4 (4 vCPU, 16 GiB) a USD 0,1340/h en su tabla de precios bajo demanda consultada.
 - Azure dispone de familias Linux de propósito general y discos administrados; el costo definitivo debe obtenerse con su calculadora, seleccionando región, tipo de VM, sistema operativo, discos y disponibilidad.
 
+### 4.1.1. Desglose presupuestario por componente
+
+Para hacer visible de dónde proviene el total, se presenta una distribución orientativa entre cuatro componentes: cómputo (máquinas virtuales de aplicación y base de datos), almacenamiento (discos y archivos), backups (snapshots y copias independientes) y transferencia (salida de datos hacia Internet). Los importes son bandas de planificación en USD por mes, calculadas para un mes de 730 horas.
+
+Los rangos por componente son una asignación presupuestaria de referencia que mantiene los totales de la tabla anterior; no constituyen cotizaciones separadas ni tarifas oficiales de cada SKU. El importe real debe obtenerse en la calculadora de cada proveedor con región, discos, retención, tráfico y arquitectura definidos.
+
+| Proveedor | Estudiantes | Cómputo | Almacenamiento | Backups | Transferencia | Total mensual |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AWS | 500 | 110–180 | 25–40 | 15–25 | 30–55 | 180–300 |
+| AWS | 2.000 | 220–360 | 45–75 | 30–55 | 55–110 | 350–600 |
+| AWS | 10.000 | 550–950 | 120–220 | 80–150 | 150–280 | 900–1.600 |
+| Google Cloud | 500 | 95–155 | 25–40 | 15–30 | 25–65 | 160–290 |
+| Google Cloud | 2.000 | 190–330 | 45–80 | 30–60 | 55–110 | 320–580 |
+| Google Cloud | 10.000 | 500–900 | 110–200 | 70–140 | 120–260 | 800–1.500 |
+| Azure | 500 | 105–175 | 25–40 | 15–30 | 35–75 | 180–320 |
+| Azure | 2.000 | 210–370 | 45–85 | 30–65 | 65–110 | 350–630 |
+| Azure | 10.000 | 520–950 | 120–220 | 80–160 | 180–370 | 900–1.700 |
+
+**Instancias de referencia para el componente de cómputo (Linux bajo demanda):**
+
+- **AWS:** t3.large, 2 vCPU y 8 GiB RAM, USD 0,0835/h (aprox. USD 60,96 por 730 horas) en US East (N. Virginia). Es una instancia burstable; hay que vigilar créditos de CPU si la carga es sostenida. Fuente: <https://aws.amazon.com/ec2/instance-types/t3/>.
+- **Google Cloud:** e2-standard-2, 2 vCPU y 8 GiB RAM, USD 0,06701142/h (aprox. USD 48,92 por 730 horas) en us-central1. Los discos persistentes y el tráfico se facturan por separado. Fuente: <https://cloud.google.com/products/compute/pricing/general-purpose>.
+- **Microsoft Azure:** Standard_D2as_v5, 2 vCPU y 8 GiB RAM, como referencia de tamaño para una VM Linux de propósito general. Una tarifa pública indicativa consultada para East US es USD 0,086/h (aprox. USD 62,78 por 730 horas); debe verificarse en la calculadora oficial de Azure antes de presupuestar, porque la tarifa depende de región, contrato y fecha. Fuentes: <https://azure.microsoft.com/en-us/pricing/details/virtual-machines/linux/> y <https://www.economize.cloud/resources/azure/pricing/virtual-machine/d2asv5/>.
+
+En los tres proveedores, el precio de la instancia no incluye necesariamente discos, almacenamiento de imágenes, snapshots/backups ni transferencia de salida. Esos conceptos se deben añadir por separado para evitar comparar únicamente el costo de CPU y memoria. En Azure, el disco administrado se factura aparte; en Google Cloud, Persistent Disk y snapshots también se cobran separadamente. Referencias: <https://azure.microsoft.com/en-us/pricing/details/managed-disks/> y <https://cloud.google.com/compute/disks-image-pricing>.
+
 **Qué incluyen las bandas:** dos capas de cómputo (aplicación y base de datos), discos persistentes, almacenamiento de imágenes, copias básicas y una reserva limitada para tráfico de salida. No incluyen personal de operación, impuestos, soporte empresarial, CDN/WAF avanzado, replicación interregional ni una base de datos administrada multi-zona de alta disponibilidad. Una base de datos administrada o una arquitectura HA completa puede incrementar de forma material el presupuesto; debe cotizarse como escenario separado.
 
 ### 4.2. On-premise
@@ -138,7 +164,7 @@ Antes de pasar a producción, ejecutar pruebas con la concurrencia objetivo y me
 | Aplicación | CPU y memoria por nodo | Evitar saturación sostenida y swapping |
 | Web | Latencia p95 del Dashboard y muro | Definir SLO institucional; investigar aumentos en hora pico |
 | Base de datos | Conexiones, consultas lentas y locks | Sin crecimiento continuo de cola ni locks prolongados |
-| Archivos | GB y objetos nuevos por mes | Comparar con la proyección de 36 MB por estudiante/año con margen |
+| Archivos | GB y objetos nuevos por mes | Comparar con la proyección de 72 MB por estudiante/año con margen |
 | Red | Egreso mensual y picos | Medir tráfico de imágenes y descargas |
 | Respaldo | Duración y restauración | Probar RPO/RTO institucionales, no solo verificar que el backup existe |
 
