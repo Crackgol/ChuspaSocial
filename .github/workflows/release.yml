@@ -34,21 +34,46 @@ jobs:
         run: |
           mkdir -p package/chuspasocial
           cp -r src/. package/chuspasocial/
+          find package/chuspasocial -type f -name '.gitkeep' -delete
+          rm -rf package/chuspasocial/tests
 
       - name: Crear ZIP
         run: |
           cd package
           zip -r ../local_chuspasocial.zip chuspasocial
 
+      - name: Validar estructura del ZIP
+        run: |
+          unzip -l local_chuspasocial.zip
+
+          for archivo in chuspasocial/version.php chuspasocial/db/install.xml; do
+            if ! unzip -l local_chuspasocial.zip | awk '{print $NF}' | grep -Fx "$archivo" > /dev/null; then
+              echo "::error::No se encontró $archivo en el ZIP"
+              exit 1
+            fi
+          done
+
+          unzip -t local_chuspasocial.zip
+          echo "Estructura del ZIP validada correctamente"
+
+      - name: Generar SHA256SUMS
+        run: |
+          sha256sum local_chuspasocial.zip > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+
       - name: Publicar GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          files: local_chuspasocial.zip
+          files: |
+            local_chuspasocial.zip
+            SHA256SUMS.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          
+
       - name: Guardar artefacto
         uses: actions/upload-artifact@v4
         with:
           name: local_chuspasocial
-          path: local_chuspasocial.zip
+          path: |
+            local_chuspasocial.zip
+            SHA256SUMS.txt
