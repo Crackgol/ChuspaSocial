@@ -17,6 +17,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Auditoría de Composer
+        run: |
+          if [ -f composer.lock ]; then
+            composer audit
+          else
+            echo "No existe composer.lock; se omite la auditoría de Composer."
+          fi
+
+      - name: Verificar reglas básicas de seguridad Moodle en src/
+        run: |
+          status=0
+          while IFS= read -r f; do
+            if [[ "$f" != src/classes/* && "$f" != src/cli/* ]] && ! grep -qE 'MOODLE_INTERNAL|require_login\(' "$f"; then
+              echo "::error file=$f::Falta MOODLE_INTERNAL o require_login()"
+              status=1
+            fi
+            if grep -nE '\beval\(|\bunserialize\(|\$_(GET|POST)\b' "$f"; then
+              echo "::error file=$f::Uso peligroso (eval, unserialize o acceso directo a \$_GET/\$_POST)"
+              status=1
+            fi
+          done < <(find src -type f -name '*.php' -not -path 'src/tests/*')
+          exit $status
+
       - name: Verificar código JavaScript
         id: javascript
         run: |
