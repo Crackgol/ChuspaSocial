@@ -14,7 +14,7 @@ También se verificará la disponibilidad de la publicación de anuncios oficial
 Esta planificación cubre las siguientes funcionalidades:
 
 | Funcionalidad | Archivo o pantalla relacionada |
-|---|---|
+| --- | --- |
 | Acceso al muro de una materia | `src/course.php` |
 | Validación de matrícula activa | `src/course.php` |
 | Creación de publicaciones por curso | `src/course.php` y `src/classes/local/post_service.php` |
@@ -49,7 +49,7 @@ Esta suite no contempla:
 ### 2.1. Entorno requerido
 
 | Elemento | Configuración |
-|---|---|
+| --- | --- |
 | Plataforma | Moodle 4.5 LTS |
 | Instalación | Local |
 | PHP | Versión 8.1 a 8.3 |
@@ -64,7 +64,7 @@ Esta suite no contempla:
 Se necesitan las siguientes cuentas:
 
 | Cuenta | Rol | Matrícula |
-|---|---|---|
+| --- | --- | --- |
 | admin_muro | Administrador | Acceso administrativo |
 | docente_muro | Docente con edición | Curso A y Curso B |
 | estudiante_a | Estudiante | Curso A |
@@ -78,7 +78,7 @@ Los nombres anteriores son identificadores propuestos para crear las cuentas de 
 Crear o seleccionar dos cursos independientes:
 
 | Curso | Nombre corto | Matrícula |
-|---|---|---|
+| --- | --- | --- |
 | Curso A | SOC-CRS-A | estudiante_a y docente_muro |
 | Curso B | SOC-CRS-B | estudiante_b y docente_muro |
 
@@ -460,7 +460,7 @@ La siguiente tabla debe utilizarse durante la ejecución real de los casos de pr
 No se deben marcar pruebas como aprobadas sin haberlas ejecutado y obtenido evidencia.
 
 | ID | Resultado real | Estado (Pasa/Falla/Bloqueado) | Evidencia | Bug (#) |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | SOC-CRS-01 | | | | |
 | SOC-CRS-02 | | | | |
 | SOC-CRS-03 | | | | |
