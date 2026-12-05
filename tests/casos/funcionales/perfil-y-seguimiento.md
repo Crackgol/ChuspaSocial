@@ -58,13 +58,13 @@ No se incluyen pruebas de:
 
 Se deben disponer de las siguientes cuentas:
 
-| Usuario | Nombre de usuario propuesto | Función |
+|Usuario|Nombre de usuario propuesto|Función|
 |---|---|---|
-| Administrador | `admin_soc` | Administrar y verificar el entorno. |
-| Docente | `docente_soc` | Consultar perfiles y realizar pruebas. |
-| Estudiante 1 | `estudiante_soc1` | Realizar operaciones de seguimiento. |
-| Estudiante 2 | `estudiante_soc2` | Recibir seguimientos y consultar perfiles. |
-| Invitado | Cuenta de acceso de invitado | Comprobar las restricciones de acceso. |
+|Administrador|`admin_soc`|Administrar y verificar el entorno.|
+|Docente|`docente_soc`|Consultar perfiles y realizar pruebas.|
+|Estudiante 1|`estudiante_soc1`|Realizar operaciones de seguimiento.|
+|Estudiante 2|`estudiante_soc2`|Recibir seguimientos y consultar perfiles.|
+|Invitado|Cuenta de acceso de invitado|Comprobar las restricciones de acceso.|
 
 Los nombres indicados son identificadores propuestos para las cuentas de prueba. Deben crearse en el entorno antes de ejecutar los casos.
 
@@ -100,11 +100,13 @@ Preparar los siguientes datos:
 **Escenario:** Un estudiante consulta su propio perfil.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - ID: ID real asignado por Moodle a `estudiante_soc1`.
 - Ruta: `/local/chuspasocial/profile.php?id=ID_ESTUDIANTE_SOC1`.
 
 **Pasos:**
+
 1. Iniciar sesión en Moodle con `estudiante_soc1`.
 2. Abrir la ruta del perfil utilizando su ID real.
 3. Observar la información presentada.
@@ -120,11 +122,13 @@ El sistema muestra el perfil correspondiente al usuario autenticado, su nombre, 
 **Escenario:** Un estudiante consulta el perfil de otro estudiante.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - Usuario consultado: `estudiante_soc2`.
 - Ruta: `/local/chuspasocial/profile.php?id=ID_ESTUDIANTE_SOC2`.
 
 **Pasos:**
+
 1. Iniciar sesión con `estudiante_soc1`.
 2. Abrir la ruta del perfil de `estudiante_soc2`.
 3. Observar el nombre y la fotografía.
@@ -140,6 +144,7 @@ Se muestra la información del perfil de `estudiante_soc2`, sin presentar los da
 **Escenario:** Un estudiante comienza a seguir a otro usuario.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - Usuario objetivo: `estudiante_soc2`.
 - Componente: `user`.
@@ -147,6 +152,7 @@ Se muestra la información del perfil de `estudiante_soc2`, sin presentar los da
 - Solicitud AJAX: `local_chuspasocial_toggle_follow`.
 
 **Pasos:**
+
 1. Iniciar sesión con `estudiante_soc1`.
 2. Abrir el perfil de `estudiante_soc2`.
 3. Pulsar el botón de seguimiento.
@@ -164,11 +170,13 @@ La operación se realiza correctamente, la respuesta contiene `status = true` y 
 **Escenario:** Un estudiante cancela un seguimiento existente.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - Usuario objetivo: `estudiante_soc2`.
 - Seguimiento previamente registrado entre ambos usuarios.
 
 **Pasos:**
+
 1. Iniciar sesión con `estudiante_soc1`.
 2. Abrir el perfil de `estudiante_soc2`.
 3. Comprobar que el botón indique que ya existe un seguimiento.
@@ -186,11 +194,13 @@ La respuesta contiene `status = true` y `action = unfollowed`. El botón cambia 
 **Escenario:** Un usuario intenta realizar un seguimiento de su propia cuenta.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - `component`: `user`.
 - `itemid`: ID real de `estudiante_soc1`.
 
 **Pasos:**
+
 1. Iniciar sesión con `estudiante_soc1`.
 2. Identificar su propio ID de usuario.
 3. Intentar ejecutar la operación `local_chuspasocial_toggle_follow` con `component = user` y `itemid` igual al ID propio.
@@ -207,11 +217,13 @@ La operación es rechazada con una excepción que impide el auto-seguimiento. No
 **Escenario:** Se intenta abrir el perfil de un usuario que no existe.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - ID de prueba inexistente: `999999999`.
 - Ruta: `/local/chuspasocial/profile.php?id=999999999`.
 
 **Pasos:**
+
 1. Iniciar sesión con `estudiante_soc1`.
 2. Introducir la ruta indicada en el navegador.
 3. Observar la respuesta de Moodle.
@@ -226,6 +238,7 @@ Moodle no muestra un perfil inexistente y genera un error porque la búsqueda de
 **Escenario:** Un estudiante consulta las publicaciones visibles de otro usuario.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - Usuario consultado: `estudiante_soc2`.
 - Publicaciones de `estudiante_soc2`:
@@ -235,6 +248,7 @@ Moodle no muestra un perfil inexistente y genera un error porque la búsqueda de
 - Todas las publicaciones deben tener `hidden = 0`.
 
 **Pasos:**
+
 1. Iniciar sesión con `estudiante_soc1`.
 2. Comprobar que está inscrito en `CURSO_SOC_A` y no en `CURSO_SOC_B`.
 3. Abrir el perfil de `estudiante_soc2`.
@@ -251,11 +265,13 @@ Se muestra la publicación general y la publicación de `CURSO_SOC_A`. No se mue
 **Escenario:** Se comprueba que el seguimiento permanece registrado después de actualizar la página.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - Usuario seguido: `estudiante_soc2`.
 - Seguimiento registrado mediante el botón de seguimiento.
 
 **Pasos:**
+
 1. Iniciar sesión con `estudiante_soc1`.
 2. Abrir el perfil de `estudiante_soc2`.
 3. Seguir al usuario.
@@ -273,12 +289,14 @@ El registro de seguimiento permanece en la base de datos y `estudiante_soc1` apa
 **Escenario:** Se intenta seguir dos veces al mismo usuario.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - Usuario objetivo: `estudiante_soc2`.
 - `component = user`.
 - `itemid = ID_ESTUDIANTE_SOC2`.
 
 **Pasos:**
+
 1. Iniciar sesión con `estudiante_soc1`.
 2. Ejecutar una operación de seguimiento de `estudiante_soc2`.
 3. Comprobar que el seguimiento se haya registrado.
@@ -295,12 +313,14 @@ El servicio no inserta un segundo registro idéntico. Debe existir un único reg
 **Escenario:** Se consulta la lista de usuarios que siguen a un estudiante.
 
 **Datos de prueba:**
+
 - Usuario consultado: `estudiante_soc2`.
 - Usuario seguidor: `estudiante_soc1`.
 - Parámetro: `list = followers`.
 - Ruta: `/local/chuspasocial/profile.php?id=ID_ESTUDIANTE_SOC2&list=followers`.
 
 **Pasos:**
+
 1. Registrar previamente el seguimiento de `estudiante_soc1` hacia `estudiante_soc2`.
 2. Iniciar sesión con una cuenta que tenga permiso para consultar el perfil.
 3. Abrir la ruta indicada.
@@ -316,12 +336,14 @@ Se muestra la lista de seguidores de `estudiante_soc2`, incluyendo a `estudiante
 **Escenario:** Se consulta a qué usuarios sigue un estudiante.
 
 **Datos de prueba:**
+
 - Usuario consultado: `estudiante_soc1`.
 - Usuario seguido: `estudiante_soc2`.
 - Parámetro: `list = following`.
 - Ruta: `/local/chuspasocial/profile.php?id=ID_ESTUDIANTE_SOC1&list=following`.
 
 **Pasos:**
+
 1. Registrar el seguimiento de `estudiante_soc1` hacia `estudiante_soc2`.
 2. Iniciar sesión con una cuenta que tenga permiso para consultar el perfil.
 3. Abrir la ruta indicada.
@@ -337,6 +359,7 @@ La lista muestra a `estudiante_soc2`, siempre que su cuenta no esté eliminada.
 **Escenario:** Se intenta seguir a una cuenta que no está habilitada para recibir seguimientos.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - Usuario objetivo eliminado: cuenta de prueba eliminada.
 - Usuario objetivo suspendido: cuenta de prueba suspendida.
@@ -344,6 +367,7 @@ La lista muestra a `estudiante_soc2`, siempre que su cuenta no esté eliminada.
 - `itemid`: ID real de cada cuenta de prueba.
 
 **Pasos:**
+
 1. Iniciar sesión con `estudiante_soc1`.
 2. Ejecutar la operación de seguimiento utilizando el ID de la cuenta eliminada.
 3. Comprobar que Moodle rechace la operación.
@@ -360,6 +384,7 @@ La operación no se completa para ninguno de los dos usuarios. La validación de
 **Escenario:** Se comprueba el cambio visual del botón después de una operación AJAX.
 
 **Datos de prueba:**
+
 - Usuario autenticado: `estudiante_soc1`.
 - Usuario objetivo: `estudiante_soc2`.
 - Acción: `toggle-follow`.
@@ -367,6 +392,7 @@ La operación no se completa para ninguno de los dos usuarios. La validación de
 - ID del elemento: ID real de `estudiante_soc2`.
 
 **Pasos:**
+
 1. Iniciar sesión con `estudiante_soc1`.
 2. Abrir el perfil de `estudiante_soc2`.
 3. Pulsar el botón de seguimiento.
@@ -384,10 +410,12 @@ Después de seguir, el botón indica el estado de seguimiento y `aria-pressed` t
 **Escenario:** Un visitante sin una sesión de usuario autenticada intenta acceder a un perfil.
 
 **Datos de prueba:**
+
 - Usuario: visitante no autenticado.
 - Ruta: `/local/chuspasocial/profile.php?id=ID_ESTUDIANTE_SOC2`.
 
 **Pasos:**
+
 1. Cerrar la sesión de Moodle.
 2. Abrir una ventana privada del navegador.
 3. Introducir la ruta del perfil.
