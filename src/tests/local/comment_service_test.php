@@ -71,7 +71,8 @@ class comment_service_test extends advanced_testcase {
 
         $sink = $this->redirectMessages();
 
-        $commentid = comment_service::add_comment($postid, $comentarista->id, 'Buen aporte');
+        $this->setUser($comentarista);
+        $commentid = comment_service::add_comment($postid, 'Buen aporte')->get('id');
 
         $this->assertGreaterThan(0, $commentid);
 
@@ -114,17 +115,75 @@ class comment_service_test extends advanced_testcase {
     }
 
     /**
-     * Test: Un comentario vacio se guarda tal cual (el servicio no lo valida).
+     * Test: Un comentario vacio se rechaza y no se crea ningun registro.
      */
     public function test_add_comment_vacio(): void {
         global $DB;
 
         $user = $this->getDataGenerator()->create_user();
         $postid = $this->crear_post($user->id);
+        $this->setUser($user);
 
-        $commentid = comment_service::add_comment($postid, $user->id, '');
+        try {
+            comment_service::add_comment($postid, '');
+            $this->fail('Se esperaba una excepcion por comentario vacio.');
+        } catch (\invalid_parameter_exception $e) {
+            $this->assertSame(0, $DB->count_records('local_chuspasocial_comment'));
+        }
+    }
 
-        $comment = $DB->get_record('local_chuspasocial_comment', ['id' => $commentid], '*', MUST_EXIST);
-        $this->assertSame('', $comment->content);
+    /**
+     * Test: Un comentario formado solo por espacios en blanco se rechaza y no se crea ningun registro.
+     */
+    public function test_add_comment_en_blanco(): void {
+        global $DB;
+
+        $user = $this->getDataGenerator()->create_user();
+        $postid = $this->crear_post($user->id);
+        $this->setUser($user);
+
+        try {
+            comment_service::add_comment($postid, "   \t\n  ");
+            $this->fail('Se esperaba una excepcion por comentario en blanco.');
+        } catch (\invalid_parameter_exception $e) {
+            $this->assertSame(0, $DB->count_records('local_chuspasocial_comment'));
+        }
+    }
+
+    /**
+     * Test: get_comments devuelve los comentarios del mas antiguo al mas reciente.
+     *
+     * @covers \local_chuspasocial\local\comment_service::get_comments
+     */
+    public function test_get_comments_orden_mas_antiguo_primero(): void {
+        global $DB;
+
+        $generator = $this->getDataGenerator()->get_plugin_generator('local_chuspasocial');
+        $post = $generator->create_post();
+        $postid = $post->get('id');
+
+        $reciente = $generator->create_comment(['postid' => $postid, 'content' => 'Reciente']);
+        $antiguo = $generator->create_comment(['postid' => $postid, 'content' => 'Antiguo']);
+        $DB->set_field('local_chuspasocial_comment', 'timecreated', 2000, ['id' => $reciente->get('id')]);
+        $DB->set_field('local_chuspasocial_comment', 'timecreated', 1000, ['id' => $antiguo->get('id')]);
+
+        $comments = comment_service::get_comments($postid);
+
+        $this->assertCount(2, $comments);
+        $this->assertEquals($antiguo->get('id'), $comments[0]->id);
+        $this->assertEquals($reciente->get('id'), $comments[1]->id);
+    }
+
+    /**
+     * Test: get_comments de un post no visible no lanza excepcion y devuelve un array vacio.
+     *
+     * @covers \local_chuspasocial\local\comment_service::get_comments
+     */
+    public function test_get_comments_post_no_visible_devuelve_vacio(): void {
+        $generator = $this->getDataGenerator()->get_plugin_generator('local_chuspasocial');
+        $post = $generator->create_post(['hidden' => 1]);
+        $generator->create_comment(['postid' => $post->get('id')]);
+
+        $this->assertSame([], comment_service::get_comments($post->get('id')));
     }
 }

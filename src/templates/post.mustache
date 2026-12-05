@@ -25,14 +25,19 @@
     Data attributes required for JS:
     * data-postid
     * data-action=report
+    * data-action=toggle-reaction
 
     Context variables required for this template:
     * id - Post id.
     * authorname - Full name of the author.
     * authorpictureurl - URL of the author profile picture.
     * timecreated - Unix timestamp of the post.
+    * edited - Boolean, true when the post was modified after it was created.
+    * editurl - URL of the edit page, only set when the current user is the author.
     * content - Post content, already formatted with format_text().
     * isannouncement - Boolean, true when the post type is announcement.
+    * hasreacted - Boolean, true when the current user has reacted to the post.
+    * reactions - Number of reactions of the post.
     * postid - Id of this post (same as id), passed to the comments template.
     * comments - List of comments, using the local_chuspasocial/comments context.
     * tags - List of tags of the post. Each one has:
@@ -45,8 +50,12 @@
         "authorname": "Ana Pérez",
         "authorpictureurl": "https://example.com/pix/u/f2.png",
         "timecreated": 1760000000,
+        "edited": true,
+        "editurl": "https://example.com/local/chuspasocial/post_edit.php?id=1",
         "content": "<p>La biblioteca abre hasta las 20:00.</p>",
         "isannouncement": true,
+        "hasreacted": true,
+        "reactions": 3,
         "postid": 1,
         "comments": [
             {
@@ -75,6 +84,9 @@
             <div>
                 <div class="font-weight-bold">{{authorname}}</div>
                 <small class="text-muted">{{#userdate}} {{timecreated}}, {{#str}} strftimedatetime, core_langconfig {{/str}} {{/userdate}}</small>
+                {{#edited}}
+                <small class="text-muted" data-region="post-edited">· {{#str}} edited, local_chuspasocial {{/str}}</small>
+                {{/edited}}
             </div>
         </div>
         <div class="card-text">{{{content}}}</div>
@@ -96,10 +108,21 @@
             {{/images}}
         </div>
 
+        <button type="button" class="btn btn-link mt-2" data-action="toggle-reaction" data-postid="{{id}}"
+                aria-pressed="{{#hasreacted}}true{{/hasreacted}}{{^hasreacted}}false{{/hasreacted}}"
+                aria-label="{{#str}} chuspasocial:react, local_chuspasocial {{/str}}">
+            {{#pix}} i/star, core {{/pix}}
+            <span class="reaction-count" data-region="reaction-count">{{reactions}}</span>
+        </button>
+
         <button type="button" class="btn btn-link mt-2" data-action="report" data-postid="{{id}}"
                 aria-label="{{#str}} chuspasocial:report, local_chuspasocial {{/str}}">
             {{#str}} chuspasocial:report, local_chuspasocial {{/str}}
         </button>
+
+        {{#editurl}}
+        <a href="{{editurl}}" class="btn btn-link mt-2">{{#str}} editpost, local_chuspasocial {{/str}}</a>
+        {{/editurl}}
         {{> local_chuspasocial/comments}}
     </div>
 </article>
