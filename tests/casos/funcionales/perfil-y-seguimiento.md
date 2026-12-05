@@ -401,7 +401,7 @@ La página exige autenticación mediante `require_login()`. El visitante no aute
 Completar esta tabla durante la ejecución de las pruebas manuales. No registrar resultados como aprobados sin haber ejecutado el caso y obtenido evidencia.
 
 | ID | Resultado real | Estado (Pasa/Falla/Bloqueado) | Evidencia | Bug (#) |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | SOC-PROF-01 | | | | |
 | SOC-PROF-02 | | | | |
 | SOC-PROF-03 | | | | |
