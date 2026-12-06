@@ -2,150 +2,148 @@
 
 ## Introducción
 
-Este documento describe cuatro recorridos de usuario (User Journeys) de ChuspaSocial, considerando las funcionalidades disponibles en la aplicación.
+Este documento describe cuatro recorridos de usuario (User Journeys) de ChuspaSocial, desde el objetivo inicial hasta el resultado esperado. Los recorridos se basan en las personas definidas en [Personas](../personas.md) y en las pantallas disponibles en la aplicación.
 
-Cada recorrido presenta el objetivo del usuario, las etapas de interacción, las funcionalidades utilizadas, las posibles dificultades y las oportunidades de mejora.
+Las emociones representan expectativas y posibles percepciones del usuario durante cada etapa; las fricciones y oportunidades se plantean como aspectos que pueden afectar o mejorar la experiencia.
 
-## 1. Estudiante que descubre publicaciones académicas
+## 1. Estudiante nuevo que descubre publicaciones por etiquetas y cursos
 
-**Persona:** Estudiante.
+**Persona relacionada:** Estudiante de segundo semestre. En este recorrido, se considera a un estudiante que utiliza ChuspaSocial por primera vez.
 
-**Objetivo:** Encontrar publicaciones y contenido de interés relacionado con su actividad académica.
+**Objetivo:** Encontrar publicaciones y novedades relacionadas con sus intereses y materias.
 
-### Recorrido
+### Recorrido por fases
 
-1. El estudiante ingresa a ChuspaSocial.
-2. Accede al muro general para consultar las publicaciones disponibles.
-3. Explora las etiquetas para encontrar publicaciones agrupadas por temas.
-4. Selecciona una etiqueta y consulta las publicaciones relacionadas.
-5. Accede al muro de un curso para revisar contenido vinculado con esa asignatura.
+| Fase | Pantalla PHP | Acción del usuario | Emoción o expectativa |
+| --- | --- | --- | --- |
+| Descubrimiento | `index.php` | Ingresa al muro general y revisa las publicaciones disponibles. | Curiosidad por conocer qué contenido comparte la comunidad. |
+| Exploración temática | `tag.php` | Selecciona una etiqueta y consulta las publicaciones asociadas. | Interés al encontrar contenido relacionado con un tema. |
+| Consulta del curso | `course.php` | Accede al muro de una materia para revisar publicaciones y novedades del curso. | Confianza al encontrar información vinculada con su actividad académica. |
 
 ### Necesidades y expectativas
 
-- Encontrar contenido relevante de manera sencilla.
-- Identificar publicaciones relacionadas con sus intereses académicos.
-- Consultar información de diferentes cursos.
+- Mantenerse informado sobre las publicaciones de sus materias.
+- Encontrar novedades relacionadas con sus intereses.
+- Consultar el contenido desde espacios organizados por etiquetas y cursos.
 
-### Posibles dificultades
+### Fricciones
 
 - No encontrar publicaciones relacionadas con el tema que busca.
-- Tener dificultades para identificar las etiquetas más relevantes.
+- No identificar fácilmente qué etiquetas o cursos contienen información relevante.
 
-### Oportunidades de mejora
+### Oportunidades
 
-- Mejorar la organización y visibilidad de las etiquetas.
-- Facilitar el descubrimiento de publicaciones relacionadas.
+- Mejorar la claridad y visibilidad de las etiquetas.
+- Facilitar el acceso a los muros de los cursos y a sus publicaciones.
 
-**Resultado esperado:** El estudiante encuentra y consulta publicaciones de interés académico.
+**Resultado esperado:** El estudiante descubre publicaciones de interés y consulta novedades relacionadas con sus materias.
 
-## 2. Estudiante que publica y consulta libros en el mercado
+## 2. Estudiante que vende y compra un libro en el marketplace
 
-**Persona:** Estudiante.
+**Personas relacionadas:** Vendedor de libros y Estudiante de segundo semestre.
 
-**Objetivo:** Publicar un libro para ofrecerlo a otros estudiantes o encontrar libros relacionados con sus cursos.
+**Objetivo:** Publicar un libro usado para ofrecerlo a otros estudiantes y encontrar libros relacionados con las materias que cursan.
 
-### Recorrido
+### Recorrido por fases
 
-1. El estudiante accede al espacio de mercado de libros.
-2. Selecciona la opción para crear una publicación.
-3. Registra el título, autor, descripción y precio del libro.
-4. Asocia el libro con uno o varios cursos en los que está inscrito.
-5. Añade fotografías del libro y, si lo desea, un contacto externo.
-6. Publica el anuncio.
-7. Otro estudiante consulta los libros disponibles y puede buscar por título o autor.
-8. El interesado abre el detalle del anuncio y consulta la información del vendedor.
-9. Puede utilizar la opción de contacto disponible para comunicarse con el vendedor.
+| Fase | Pantalla PHP | Acción del usuario | Emoción o expectativa |
+| --- | --- | --- | --- |
+| Acceso al mercado | `marketplace.php` | Consulta los libros disponibles en el marketplace. | Expectativa de encontrar material académico útil. |
+| Publicación | `listing_edit.php` | El vendedor registra título, autor, descripción y precio; puede asociar cursos, añadir fotografías y proporcionar un contacto externo. | Confianza al disponer de campos para describir el libro. |
+| Búsqueda | `marketplace.php` | El comprador explora los anuncios y puede buscar por título o autor. | Interés y expectativa de encontrar el libro que necesita. |
+| Evaluación | `listing.php` | Consulta los detalles del libro, el precio, el vendedor, las fotografías y los cursos asociados. | Mayor seguridad al revisar la información antes de contactar. |
+| Contacto | `listing.php` | El comprador utiliza la opción de contacto disponible para comunicarse con el vendedor. | Expectativa de coordinar directamente la compra. |
 
 ### Necesidades y expectativas
 
-- Publicar libros con información clara.
-- Encontrar libros relacionados con sus cursos.
-- Consultar el precio y los datos del vendedor.
-- Facilitar el contacto entre estudiantes.
+- Publicar libros con información suficiente para los interesados.
+- Encontrar libros relacionados con los cursos del estudiante.
+- Consultar el precio y los datos disponibles del vendedor.
+- Contactar directamente para coordinar la operación.
 
-### Posibles dificultades
+### Fricciones
 
-- Encontrar publicaciones con información incompleta.
-- Coordinar el contacto y la entrega del libro fuera de la plataforma.
+- Encontrar anuncios con información o fotografías insuficientes.
+- Tener que coordinar el contacto, la entrega y el pago fuera de la plataforma.
 
-### Oportunidades de mejora
+### Oportunidades
 
-- Promover publicaciones con descripciones y fotografías claras.
-- Facilitar la búsqueda de libros relacionados con los cursos.
+- Promover anuncios con descripciones completas y fotografías claras.
+- Facilitar la búsqueda de libros por título, autor y cursos relacionados.
 
-**Resultado esperado:** El vendedor publica su libro y los interesados pueden encontrarlo y comunicarse con él.
+**Resultado esperado:** El vendedor publica el libro y el comprador interesado puede consultar sus detalles y contactar al vendedor.
 
-**Nota:** ChuspaSocial no procesa pagos en línea. La coordinación de la compra y el pago se realiza directamente entre los estudiantes.
+**Restricción del producto:** De acuerdo con el [ADR 0004: No procesar pagos en línea](../adr/0004-no-procesar-pagos-en-linea.md), ChuspaSocial no procesa pagos. El contacto y la coordinación del pago se realizan fuera de la plataforma, entre las partes.
 
-## 3. Docente que publica un anuncio en un curso
+## 3. Docente que publica un anuncio oficial
 
-**Persona:** Docente.
+**Persona relacionada:** Docente.
 
-**Objetivo:** Comunicar información oficial a los estudiantes de un curso.
+**Objetivo:** Comunicar información oficial y novedades a los estudiantes de una materia.
 
-### Recorrido
+### Recorrido por fases
 
-1. El docente ingresa a ChuspaSocial.
-2. Accede al muro del curso correspondiente.
-3. Consulta las publicaciones existentes.
-4. Utiliza el formulario de publicación cuando dispone de los permisos correspondientes.
-5. Publica el anuncio con la información que desea comunicar.
-6. Los estudiantes pueden consultar la publicación desde el muro del curso.
+| Fase | Pantalla PHP | Acción del usuario | Emoción o expectativa |
+| --- | --- | --- | --- |
+| Acceso al curso | `course.php` | Ingresa al muro de la materia que imparte. | Expectativa de disponer de un espacio específico para comunicarse con sus estudiantes. |
+| Preparación | `course.php` | Consulta las publicaciones del curso y utiliza el formulario de publicación si cuenta con el permiso correspondiente. | Confianza al encontrar el espacio de publicación; posible frustración si no tiene el permiso requerido. |
+| Comunicación | `course.php` | Publica el anuncio para que los estudiantes puedan consultarlo en el muro del curso. | Satisfacción al disponer de un canal centralizado para compartir información. |
 
 ### Necesidades y expectativas
 
-- Comunicar información relacionada con la asignatura.
-- Publicar anuncios en el espacio correspondiente al curso.
-- Facilitar que los estudiantes consulten la información.
+- Publicar anuncios oficiales en el espacio de la materia.
+- Mantener informados a los estudiantes sobre novedades y actividades.
+- Consultar publicaciones relacionadas con sus cursos.
 
-### Posibles dificultades
+### Fricciones
 
-- No disponer de los permisos necesarios para publicar anuncios.
-- Que los estudiantes no revisen las publicaciones del curso.
+- No disponer del permiso necesario para publicar anuncios.
+- Que los estudiantes no consulten el muro y no vean información importante.
 
-### Oportunidades de mejora
+### Oportunidades
 
-- Hacer más visible el contenido importante del curso.
-- Facilitar el acceso de los estudiantes a los anuncios publicados.
+- Hacer más visibles los anuncios importantes del curso.
+- Facilitar que los estudiantes identifiquen las novedades publicadas.
 
-**Resultado esperado:** El docente comunica información del curso mediante una publicación visible para sus integrantes.
+**Resultado esperado:** El docente publica información oficial en el muro del curso, siempre que cuente con los permisos correspondientes.
 
-## 4. Moderador que revisa un reporte de contenido
+## 4. Moderador que atiende un reporte
 
-**Persona:** Moderador.
+**Persona relacionada:** Administrador de Moodle, responsable de revisar reportes y gestionar la moderación.
 
-**Objetivo:** Revisar contenido reportado y aplicar las acciones de moderación correspondientes.
+**Objetivo:** Revisar contenido reportado por los usuarios y ocultarlo cuando corresponda.
 
-### Recorrido
+### Recorrido por fases
 
-1. Un usuario identifica una publicación, comentario o anuncio de libro que considera inapropiado.
-2. Envía un reporte indicando el motivo.
-3. El sistema registra el reporte y evita que el mismo usuario reporte repetidamente el mismo contenido.
-4. El moderador accede al espacio de moderación.
-5. Revisa la información disponible del reporte.
-6. Si corresponde, aplica la acción de resolución y ocultamiento del contenido.
-7. El reporte queda registrado como atendido.
+| Fase | Pantalla PHP | Acción del usuario | Emoción o expectativa |
+| --- | --- | --- | --- |
+| Recepción | `moderation.php` | Accede al espacio de moderación para consultar los reportes disponibles. | Necesidad de identificar los casos que requieren atención. |
+| Revisión | `moderation.php` | Examina el tipo de contenido reportado y el motivo registrado. | Concentración y expectativa de contar con información suficiente para evaluar el caso. |
+| Resolución | `moderation.php` | Si corresponde y cuenta con el permiso de moderación, resuelve el reporte y oculta el contenido. | Alivio al poder atender el caso desde el espacio de moderación. |
 
 ### Necesidades y expectativas
 
 - Consultar los reportes recibidos.
 - Identificar el contenido reportado y el motivo.
-- Aplicar acciones de moderación de acuerdo con sus permisos.
+- Resolver los casos y ocultar contenido cuando corresponda.
+- Realizar estas acciones de acuerdo con los permisos asignados.
 
-### Posibles dificultades
+### Fricciones
 
 - Recibir reportes con motivos poco claros.
-- Tener que revisar varios reportes pendientes.
+- Tener varios reportes pendientes de revisión.
+- No contar con el permiso necesario para aplicar acciones de moderación.
 
-### Oportunidades de mejora
+### Oportunidades
 
-- Facilitar la priorización y revisión de reportes.
-- Proporcionar información clara para evaluar cada caso.
+- Facilitar la priorización y revisión de los reportes.
+- Presentar claramente el tipo de contenido y el motivo informado.
+- Asegurar que los responsables dispongan de los permisos adecuados.
 
-**Resultado esperado:** El moderador revisa el reporte y, cuando corresponde, oculta el contenido reportado.
+**Resultado esperado:** El moderador revisa el reporte y, cuando corresponde, lo resuelve y oculta el contenido reportado.
 
 ## Conclusión
 
-Los recorridos descritos muestran cómo ChuspaSocial permite a estudiantes descubrir contenido académico, intercambiar libros, a docentes comunicar anuncios y a moderadores atender reportes.
+Los cuatro recorridos muestran cómo los estudiantes descubren publicaciones y participan en el marketplace, cómo los docentes comunican anuncios oficiales y cómo los responsables de moderación atienden reportes.
 
-Estos escenarios permiten comprender las interacciones principales de los usuarios y sirven como referencia para evaluar la experiencia de uso y detectar oportunidades de mejora.
+La descripción de fases, pantallas, expectativas, fricciones y oportunidades permite relacionar las necesidades de las personas con las funcionalidades existentes de ChuspaSocial e identificar posibles mejoras en la experiencia de uso.
