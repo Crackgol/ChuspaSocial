@@ -211,6 +211,9 @@ La confirmación exitosa, el segundo ejemplo completo y los controles de reporte
 
 ## 5. Navegación
 
-- [Capítulo anterior: Marketplace, publicar y gestionar anuncios](../09-marketplace-publicar-y-gestionar-anuncios/README.md)
-- [Volver al índice de la guía de usuario](../README.md)
-- [Capítulo siguiente: Guía del moderador](../11-guia-del-moderador/README.md)
+- Capítulo anterior: Marketplace, publicar y gestionar anuncios (pendiente de publicación).
+- Índice general de la guía de usuario (pendiente de publicación).
+- Capítulo siguiente: Guía del moderador (pendiente de publicación).
+- [Consultar documentación de usuario disponible](../).
+
+Los enlaces individuales se incorporarán cuando los capítulos correspondientes y el índice general estén disponibles en la rama `dev`.
