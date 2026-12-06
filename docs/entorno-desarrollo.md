@@ -9,7 +9,7 @@ Esta guía describe cómo preparar un entorno de desarrollo de ChuspaSocial en W
 ### Requisitos
 
 - Windows 10 u 11.
-- [Laragon](https://laragon.org/download/), con una versión de PHP compatible con Moodle 4.5.
+- [Laragon](https://laragon.org/download), con una versión de PHP compatible con Moodle 4.5.
 - MariaDB 10.6.7 o superior, o MySQL 8.0 o superior.
 - [Git para Windows](https://git-scm.com/download/win).
 - Este repositorio clonado en el equipo.
