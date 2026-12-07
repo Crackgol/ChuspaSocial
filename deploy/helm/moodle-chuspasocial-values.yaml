@@ -1,0 +1,158 @@
+# =============================================================================
+# Values de referencia: Moodle 4.5 + plugin local_chuspasocial en Kubernetes
+# =============================================================================
+# Basado en el chart Bitnami de Moodle (bitnami/moodle). Es una PLANTILLA de
+# referencia: reemplaza los valores marcados como CAMBIAR antes de desplegar.
+#
+# Uso (ejemplo):
+#   helm repo add bitnami https://charts.bitnami.com/bitnami
+#   helm install moodle bitnami/moodle -f deploy/helm/moodle-chuspasocial-values.yaml
+#
+# Nota: los nombres de claves dependen de la versión del chart. Contrástalos
+# con `helm show values bitnami/moodle` antes de usar este archivo.
+#
+# Los Secrets se crean aparte; este archivo NUNCA contiene contraseñas reales:
+#   kubectl create secret generic moodle-admin-secret \
+#     --from-literal=moodle-password='<CONTRASENA_ADMIN>'
+#   kubectl create secret generic moodle-db-secret \
+#     --from-literal=mariadb-password='<CONTRASENA_BD>'
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Imagen de Moodle 4.5 con el plugin local_chuspasocial incluido
+# -----------------------------------------------------------------------------
+# Opción recomendada: construir una imagen propia a partir de Moodle 4.5 que
+# copie el contenido de src/ en local/chuspasocial (en el chart Bitnami la ruta
+# final es /bitnami/moodle/local/chuspasocial).
+image:
+  registry: registry.example.edu          # CAMBIAR: registro de la universidad
+  repository: chuspasocial/moodle         # CAMBIAR: repositorio de la imagen
+  tag: "4.5-chuspasocial"                 # Moodle 4.5 + plugin
+  pullPolicy: IfNotPresent
+
+# Alternativa sin imagen propia: copiar el plugin con un initContainer desde
+# una imagen que solo contenga src/ y montarlo en local/chuspasocial.
+# initContainers:
+#   - name: copiar-plugin
+#     image: registry.example.edu/chuspasocial/plugin:latest   # CAMBIAR
+#     command: ["sh", "-c", "cp -r /plugin/. /plugin-destino/"]
+#     volumeMounts:
+#       - name: plugin-chuspasocial
+#         mountPath: /plugin-destino
+# extraVolumes:
+#   - name: plugin-chuspasocial
+#     emptyDir: {}
+# extraVolumeMounts:
+#   - name: plugin-chuspasocial
+#     mountPath: /bitnami/moodle/local/chuspasocial
+
+# -----------------------------------------------------------------------------
+# Administrador de Moodle (contraseña desde un Secret, nunca en texto plano)
+# -----------------------------------------------------------------------------
+moodleUsername: admin
+existingSecret: moodle-admin-secret       # Secret con la clave moodle-password
+moodleSiteName: "Moodle con ChuspaSocial"
+
+# -----------------------------------------------------------------------------
+# Persistencia de moodledata
+# -----------------------------------------------------------------------------
+# ReadWriteMany permite que el CronJob monte el mismo volumen que el pod web.
+persistence:
+  enabled: true
+  storageClass: ""                        # CAMBIAR: clase de almacenamiento del clúster
+  accessModes:
+    - ReadWriteMany
+  size: 20Gi
+
+# -----------------------------------------------------------------------------
+# Base de datos MariaDB
+# -----------------------------------------------------------------------------
+# Opción A (por defecto): subchart de MariaDB incluido en el chart.
+mariadb:
+  enabled: true
+  auth:
+    existingSecret: moodle-db-secret      # Secret con las contraseñas de MariaDB
+  primary:
+    persistence:
+      enabled: true
+      size: 10Gi
+
+# Opción B: MariaDB externa. Para usarla, pon mariadb.enabled: false y
+# descomenta este bloque.
+# externalDatabase:
+#   host: mariadb.example.edu             # CAMBIAR
+#   port: 3306
+#   user: moodle
+#   database: moodle
+#   existingSecret: moodle-db-secret      # Secret con la clave mariadb-password
+
+# -----------------------------------------------------------------------------
+# Ingress con TLS
+# -----------------------------------------------------------------------------
+ingress:
+  enabled: true
+  ingressClassName: nginx                 # CAMBIAR según el controlador del clúster
+  hostname: moodle.example.edu            # CAMBIAR: dominio de la universidad
+  tls: true
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod   # CAMBIAR: emisor de certificados
+  # Alternativa: usar un certificado propio ya guardado en un Secret TLS
+  # extraTls:
+  #   - hosts:
+  #       - moodle.example.edu
+  #     secretName: moodle-tls
+
+# -----------------------------------------------------------------------------
+# Límites de recursos del pod de Moodle
+# -----------------------------------------------------------------------------
+resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+# -----------------------------------------------------------------------------
+# CronJob de Moodle (admin/cli/cron.php)
+# -----------------------------------------------------------------------------
+# Moodle necesita ejecutar su cron cada minuto (tareas programadas, notificaciones,
+# eventos de ChuspaSocial). Se define como manifiesto extra del chart.
+extraDeploy:
+  - apiVersion: batch/v1
+    kind: CronJob
+    metadata:
+      name: moodle-cron
+    spec:
+      schedule: "* * * * *"
+      concurrencyPolicy: Forbid           # no solapar ejecuciones
+      successfulJobsHistoryLimit: 1
+      failedJobsHistoryLimit: 3
+      jobTemplate:
+        spec:
+          backoffLimit: 0
+          template:
+            spec:
+              restartPolicy: Never
+              containers:
+                - name: moodle-cron
+                  image: registry.example.edu/chuspasocial/moodle:4.5-chuspasocial   # misma imagen que arriba
+                  command: ["php", "/bitnami/moodle/admin/cli/cron.php"]
+                  volumeMounts:
+                    - name: moodle-data
+                      mountPath: /bitnami/moodle
+                      subPath: moodle
+                    - name: moodle-data
+                      mountPath: /bitnami/moodledata
+                      subPath: moodledata
+                  resources:
+                    requests:
+                      cpu: 100m
+                      memory: 256Mi
+                    limits:
+                      cpu: 500m
+                      memory: 512Mi
+              volumes:
+                - name: moodle-data
+                  persistentVolumeClaim:
+                    claimName: moodle      # CAMBIAR: nombre del PVC (suele ser el nombre del release)
