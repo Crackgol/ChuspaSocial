@@ -1,4 +1,3 @@
-
 @local @local_chuspasocial
 Feature: Report and moderate wall publications
   In order to keep the social wall appropriate
