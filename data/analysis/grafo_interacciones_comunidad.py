@@ -16,19 +16,27 @@ comunidad y detectar el aislamiento:
 
 Privacidad: trabaja solo con identificadores anonimizados. El archivo de
 entrada debe tener únicamente las columnas origen_hash, destino_hash y peso.
-Se rechaza cualquier otra columna y cualquier identificador que parezca un
-correo electrónico (contiene "@"). El script no imprime nada que no sean los
-identificadores recibidos y métricas agregadas.
+Se rechaza cualquier otra columna.
+
+Formato de identificador anonimizado (se valida en cada arista): un hash
+hexadecimal de 16 a 64 caracteres (0-9 y a-f, sin distinguir mayúsculas), por
+ejemplo un SHA-256 completo o truncado a 16 o más caracteres, que no esté
+formado solo por dígitos. Cualquier otro valor (nombres, correos, usuarios,
+números de documento o de teléfono, tarjetas) se rechaza: el script falla con
+un error y nunca reproduce el valor rechazado, ni en los mensajes de error ni
+en el informe. Los identificadores válidos se normalizan a minúsculas. Los
+hashes deben generarse antes, fuera de este script (por ejemplo, con SHA-256
+y una sal secreta que no se comparte).
 
 Solo usa la librería estándar de Python 3.
 
 Formato de entrada (CSV con encabezado, o JSON si el archivo termina en .json):
 
     origen_hash,destino_hash,peso
-    h_a1,h_a2,3
-    h_a2,h_a1,1
+    9f2a6c41d0b7e853,3c71e0a9b45d2f68,3
+    3c71e0a9b45d2f68,9f2a6c41d0b7e853,1
 
-    [{"origen_hash": "h_a1", "destino_hash": "h_a2", "peso": 3}]
+    [{"origen_hash": "9f2a6c41d0b7e853", "destino_hash": "3c71e0a9b45d2f68", "peso": 3}]
 
 La columna "peso" es opcional (si falta, cada arista pesa 1). Las aristas
 repetidas entre el mismo par se suman y los autobucles (origen = destino) se
@@ -46,12 +54,16 @@ Ejemplos de uso:
 
 import argparse
 import csv
+import hashlib
 import json
 import math
+import re
 import sys
 from collections import deque
 
 COLUMNAS_PERMITIDAS = ("origen_hash", "destino_hash", "peso")
+# Formato de identificador anonimizado: hash hexadecimal de 16 a 64 caracteres.
+FORMATO_ID = re.compile(r"[0-9a-fA-F]{16,64}")
 TOP_POR_DEFECTO = 5
 MAX_COMPONENTES_MOSTRADOS = 10
 
@@ -64,6 +76,10 @@ class EntradaInvalida(ValueError):
 # Lectura de aristas
 # ---------------------------------------------------------------------------
 
+def es_identificador_anonimizado(texto):
+    """True si el texto tiene el formato de hash hexadecimal (16 a 64) y no es solo dígitos."""
+    return FORMATO_ID.fullmatch(texto) is not None and not texto.isdigit()
+
 def validar_arista(origen, destino, peso, ubicacion):
     """Valida y normaliza una arista; devuelve (origen, destino, peso)."""
     ids = []
@@ -73,12 +89,14 @@ def validar_arista(origen, destino, peso, ubicacion):
         texto = str(valor).strip()
         if not texto:
             raise EntradaInvalida("%s: %s está vacío" % (ubicacion, nombre))
-        if "@" in texto:
+        if not es_identificador_anonimizado(texto):
+            # No se reproduce el valor recibido: podría ser un dato personal.
             raise EntradaInvalida(
-                "%s: %s parece un correo electrónico; se esperan solo identificadores anonimizados"
+                "%s: %s no tiene el formato de identificador anonimizado "
+                "(hash hexadecimal de 16 a 64 caracteres que no sea solo dígitos)"
                 % (ubicacion, nombre)
             )
-        ids.append(texto)
+        ids.append(texto.lower())
 
     if peso is None or (isinstance(peso, str) and not peso.strip()):
         valor_peso = 1.0
@@ -403,16 +421,29 @@ def a_markdown(resultado):
     return "\n".join(lineas)
 
 
+def hash_demo(etiqueta):
+    """Hash sintético de 16 caracteres para el grafo de ejemplo (no corresponde a personas)."""
+    return hashlib.sha256(("demo-" + etiqueta).encode("utf-8")).hexdigest()[:16]
+
+
 def aristas_demo():
-    """Grafo sintético pequeño: dos grupos unidos por un puente, un par aparte y un autobucle."""
+    """Grafo sintético pequeño: dos grupos unidos por un puente, un par aparte y un autobucle.
+
+    Las etiquetas (a1, b1, puente...) solo sirven para construirlo: las aristas
+    usan hashes y pasan por la misma validación que cualquier archivo.
+    """
+    etiquetas = [
+        ("a1", "a2", 3), ("a1", "a2", 2), ("a2", "a1", 1), ("a2", "a3", 2),
+        ("a3", "a4", 1), ("a4", "a1", 4), ("a1", "a3", 1),
+        ("b1", "b2", 2), ("b2", "b3", 1), ("b3", "b4", 3), ("b4", "b1", 1),
+        ("b2", "b4", 2),
+        ("a3", "puente", 2), ("puente", "b1", 2), ("b2", "puente", 1),
+        ("c1", "c2", 1),
+        ("solo", "solo", 1),
+    ]
     return [
-        ("h_a1", "h_a2", 3), ("h_a1", "h_a2", 2), ("h_a2", "h_a1", 1), ("h_a2", "h_a3", 2),
-        ("h_a3", "h_a4", 1), ("h_a4", "h_a1", 4), ("h_a1", "h_a3", 1),
-        ("h_b1", "h_b2", 2), ("h_b2", "h_b3", 1), ("h_b3", "h_b4", 3), ("h_b4", "h_b1", 1),
-        ("h_b2", "h_b4", 2),
-        ("h_a3", "h_puente", 2), ("h_puente", "h_b1", 2), ("h_b2", "h_puente", 1),
-        ("h_c1", "h_c2", 1),
-        ("h_solo", "h_solo", 1),
+        validar_arista(hash_demo(o), hash_demo(d), peso, "demo")
+        for o, d, peso in etiquetas
     ]
 
 
