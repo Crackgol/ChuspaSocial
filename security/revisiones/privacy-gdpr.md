@@ -36,7 +36,7 @@ hay una tabla de notificaciones que auditar en este issue.
 ## Fuentes revisadas
 
 | Archivo | Líneas | Uso |
-|---|---:|---|
+| --- | ---: | --- |
 | `src/db/install.xml` | 1-146 | Fuente de verdad del esquema y de los campos. |
 | `src/classes/privacy/provider.php` | 1-815 | Provider de privacidad. |
 | `src/tests/privacy/provider_test.php` | 1-114 | Pruebas actuales del provider. |
@@ -50,7 +50,7 @@ columna `id` se excluye de la comparación de metadatos porque Moodle la trata c
 identificador interno de la tabla, no como dato personal que deba describirse.
 
 | Tabla | Campos de `install.xml` | Campos personales o asociados a un usuario |
-|---|---|---|
+| --- | --- | --- |
 | `local_chuspasocial_reaction` | `id`, `postid`, `userid`, `type`, `timecreated` | `postid`, `userid`, `type`, `timecreated` |
 | `local_chuspasocial_comment` | `id`, `postid`, `userid`, `content`, `contentformat`, `timecreated`, `timemodified`, `hidden` | `postid`, `userid`, `content`, `contentformat`, `timecreated`, `timemodified`, `hidden` |
 | `local_chuspasocial_post` | `id`, `userid`, `courseid`, `type`, `content`, `contentformat`, `hidden`, `timecreated`, `timemodified` | `userid`, `courseid`, `type`, `content`, `contentformat`, `hidden`, `timecreated`, `timemodified` |
@@ -66,7 +66,7 @@ identificador interno de la tabla, no como dato personal que deba describirse.
 los subsistemas `core_tag` y `core_files`.
 
 | Tabla | ¿Declarada? | Campos declarados | Campos de `install.xml` no declarados |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `local_chuspasocial_post` | Sí (líneas 40-48) | `userid`, `courseid`, `type`, `content`, `hidden`, `timecreated`, `timemodified` | `contentformat` |
 | `local_chuspasocial_comment` | Sí (líneas 50-56) | `postid`, `userid`, `content`, `timecreated`, `timemodified` | `contentformat`, `hidden` |
 | `local_chuspasocial_reaction` | Sí (líneas 58-63) | `postid`, `userid`, `type`, `timecreated` | Ninguno |
@@ -110,7 +110,7 @@ contextos de curso y de sistema. La siguiente tabla resume qué se exporta y qu�
 queda fuera.
 
 | Tabla | Exportación actual | ¿Completa respecto de los campos personales? | Observaciones |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `local_chuspasocial_post` | Publicaciones del usuario, con contenido formateado, visibilidad, fechas, archivos y etiquetas (líneas 260-284). | Parcial | No exporta `contentformat` como tal, pero el contenido ya se exporta formateado. |
 | `local_chuspasocial_comment` | Comentarios del usuario en publicaciones del contexto (líneas 287-302). | Parcial | No exporta `hidden`. |
 | `local_chuspasocial_reaction` | Reacciones del usuario en publicaciones del contexto (líneas 305-319). | Sí | Exporta `postid`, `type` y `timecreated`; el `userid` es el usuario solicitado. |
@@ -142,7 +142,7 @@ queda fuera.
 `delete_data_for_all_users_in_context()` está en `provider.php`, líneas 404-465.
 
 | Contexto | Tablas y datos borrados | Cobertura |
-|---|---|---|
+| --- | --- | --- |
 | Curso | Etiquetas de publicaciones, reportes sobre publicaciones y comentarios, reacciones, comentarios, publicaciones, archivos de publicaciones y vínculos `lstcourse` del curso. | Correcta para los datos del curso. |
 | Sistema | Publicaciones, comentarios, reacciones, reportes, seguimientos, vínculos `lstcourse`, anuncios y archivos de publicaciones. | **Incompleta:** no borra el área de archivos `photos` de los anuncios. |
 
@@ -156,7 +156,7 @@ de sistema elimina las filas de `local_chuspasocial_listing` sin borrar sus foto
 `delete_data_for_user()` está en `provider.php`, líneas 480-600.
 
 | Tabla | Tratamiento | Cobertura |
-|---|---|---|
+| --- | --- | --- |
 | `local_chuspasocial_post` | Elimina publicaciones del usuario, sus etiquetas, archivos, reacciones y comentarios asociados y reportes sobre ellas. | Correcta. |
 | `local_chuspasocial_comment` | Elimina comentarios del usuario y comentarios de otros en publicaciones del usuario. | Correcta. |
 | `local_chuspasocial_reaction` | Elimina reacciones del usuario y reacciones de otros en publicaciones del usuario. | Correcta. |
@@ -177,7 +177,7 @@ reportes.
 `get_users_in_context()` está en `provider.php`, líneas 613-676.
 
 | Contexto | Usuarios incluidos | Cobertura |
-|---|---|---|
+| --- | --- | --- |
 | Curso | Autores de publicaciones, comentarios y reacciones; reportantes de publicaciones y comentarios. | **Incompleta:** no incluye a los usuarios que resolvieron reportes (`resolvedby`). |
 | Sistema | Los mismos roles del muro general, más seguidores, seguidos, propietarios de anuncios y reportantes de anuncios. | **Incompleta:** no incluye a los usuarios que resolvieron reportes de publicaciones, comentarios o anuncios. |
 
@@ -189,7 +189,7 @@ y una exportación o borrado por lista de usuarios podría no alcanzarlo.
 ## Brechas identificadas
 
 | ID | Tipo | Brecha | Evidencia | Prioridad |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | G1 | Metadatos | `local_chuspasocial_lstcourse` no está declarada en `get_metadata()`. | `provider.php:40-94`; `install.xml:71-84` | Media |
 | G2 | Metadatos | Faltan campos: `post.contentformat`, `comment.contentformat`, `comment.hidden`, `listing.descriptionformat`, `listing.hidden`. | `provider.php:40-94`; `install.xml:27-70,105-128` | Media |
 | G3 | Metadatos / i18n | 42 de 46 identificadores `privacy:metadata:*` no tienen cadena de idioma; los prefijos del provider no coinciden con los del archivo de idioma. | `provider.php:40-97`; `lang/en/local_chuspasocial.php:111-123` | Alta |
