@@ -169,7 +169,7 @@ enlazar_plugin() {
 }
 
 instalar_dependencias() {
-    if [[ ! -d "$RUTA_MOODLE" && "$MODO_SIMULACION" -eq 1 ]]; then
+    if [[ "$MODO_SIMULACION" -eq 1 ]]; then
         echo "[dry-run] (cd ${RUTA_MOODLE} && composer install)"
         return
     fi
