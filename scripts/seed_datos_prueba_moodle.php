@@ -34,6 +34,41 @@ if (PHP_SAPI !== 'cli' || isset($_SERVER['REMOTE_ADDR'])) {
     exit(1);
 }
 
+define('LOCAL_CHUSPASOCIAL_SEED_PREFIX', '[seed-chuspasocial]');
+define('LOCAL_CHUSPASOCIAL_SEED_PASSWORD', 'ChuspaSeed2026!');
+define('LOCAL_CHUSPASOCIAL_SEED_COMPONENT', 'local_chuspasocial');
+define('LOCAL_CHUSPASOCIAL_SEED_ITEMTYPE', 'local_chuspasocial_post');
+
+/**
+ * Muestra la ayuda del script.
+ *
+ * No depende de Moodle para que `--help` funcione fuera de una instalacion.
+ *
+ * @return void
+ */
+function local_chuspasocial_seed_print_help(): void {
+    fwrite(STDOUT, "Genera datos de prueba idempotentes para el plugin ChuspaSocial.
+
+Crea 2 cursos, 1 docente, 3 estudiantes matriculados, 30 publicaciones con
+tags, comentarios, reacciones y 15 anuncios de marketplace. Usar solamente
+en sitios de desarrollo: los registros se crean de verdad.
+
+Uso:
+  php scripts/seed_datos_prueba_moodle.php [--help]
+
+Opciones:
+  -h, --help    Muestra esta ayuda.
+
+Contrasena de las cuentas de prueba: " . LOCAL_CHUSPASOCIAL_SEED_PASSWORD . "\n");
+}
+
+foreach ($argv as $argumento) {
+    if ($argumento === '-h' || $argumento === '--help') {
+        local_chuspasocial_seed_print_help();
+        exit(0);
+    }
+}
+
 $configcandidates = [
     __DIR__ . '/../../moodle/config.php',
     __DIR__ . '/../../../config.php',
@@ -64,32 +99,6 @@ use local_chuspasocial\local\comment_service;
 use local_chuspasocial\local\listing_service;
 use local_chuspasocial\local\post_service;
 use local_chuspasocial\local\reaction_service;
-
-define('LOCAL_CHUSPASOCIAL_SEED_PREFIX', '[seed-chuspasocial]');
-define('LOCAL_CHUSPASOCIAL_SEED_PASSWORD', 'ChuspaSeed2026!');
-define('LOCAL_CHUSPASOCIAL_SEED_COMPONENT', 'local_chuspasocial');
-define('LOCAL_CHUSPASOCIAL_SEED_ITEMTYPE', 'local_chuspasocial_post');
-
-/**
- * Muestra la ayuda del script.
- *
- * @return void
- */
-function local_chuspasocial_seed_print_help(): void {
-    cli_writeln("Genera datos de prueba idempotentes para el plugin ChuspaSocial.
-
-Crea 2 cursos, 1 docente, 3 estudiantes matriculados, 30 publicaciones con
-tags, comentarios, reacciones y 15 anuncios de marketplace. Usar solamente
-en sitios de desarrollo: los registros se crean de verdad.
-
-Uso:
-  php scripts/seed_datos_prueba_moodle.php [--help]
-
-Opciones:
-  -h, --help    Muestra esta ayuda.
-
-Contrasena de las cuentas de prueba: " . LOCAL_CHUSPASOCIAL_SEED_PASSWORD);
-}
 
 /**
  * Devuelve un usuario existente o lo crea si no existe.
