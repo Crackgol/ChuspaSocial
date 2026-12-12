@@ -163,3 +163,32 @@ jobs:
           echo "  1. Divide los cambios en PRs separados, uno por archivo."
           echo "  2. O vuelve a tu rama y mueve los archivos sobrantes a otra rama."
           exit 1
+
+  verificar-amd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar módulos AMD compilados
+        shell: bash
+        run: |
+          shopt -s nullglob
+          ERROR=0
+
+          for FILE in src/amd/src/*.js; do
+            MODULE=$(basename "$FILE" .js)
+            BUILD="src/amd/build/${MODULE}.min.js"
+
+            if [ ! -f "$BUILD" ] || [ ! -s "$BUILD" ]; then
+              echo "ERROR: Falta compilar el módulo $MODULE ($BUILD)"
+              ERROR=1
+            else
+              echo "OK: $MODULE"
+            fi
+          done
+
+          if [ "$ERROR" -ne 0 ]; then
+            exit 1
+          fi
+
+          echo "Todos los módulos AMD están compilados."
