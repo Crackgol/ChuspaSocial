@@ -1,0 +1,87 @@
+===== CONFIGURACION =====
+URL: http://localhost:8001
+Base de datos: moodle_smoke_1453
+Idioma: es
+Depuracion: 32767
+Marketplace: 1
+
+===== CURSOS =====
+SMOKE-A: ID 2
+SMOKE-B: ID 3
+
+===== USUARIOS =====
+smoke_docente: ID 3
+smoke_estudiante1: ID 4
+smoke_estudiante2: ID 5
+
+===== MATRICULAS =====
+smoke_docente -> SMOKE-A (editingteacher): ACTIVA
+smoke_docente -> SMOKE-B (editingteacher): ACTIVA
+++ email_to_user: Invalid noreply-email noreply@localhost ++
+* line 5710 of /lib/moodlelib.php: call to debugging()
+* line 102 of /message/output/email/message_output_email.php: call to email_to_user()
+* line 506 of /lib/classes/message/manager.php: call to message_output_email->send_message()
+* line 382 of /lib/classes/message/manager.php: call to core\message\manager::call_processors()
+* line 349 of /lib/classes/message/manager.php: call to core\message\manager::send_message_to_processors()
+* line 343 of /lib/messagelib.php: call to core\message\manager::send_message()
+* line 3739 of /lib/enrollib.php: call to message_send()
+* line 38 of /enrol/manual/classes/user_enrolment_callbacks.php: call to enrol_plugin->send_course_welcome_message_to_user()
+* line ? of unknownfile: call to enrol_manual\user_enrolment_callbacks::send_course_welcome_message()
+* line 323 of /lib/classes/hook/manager.php: call to call_user_func()
+* line 2163 of /lib/enrollib.php: call to core\hook\manager->dispatch()
+* line 127 of Standard input code: call to enrol_plugin->enrol_user()
+Error: lib/moodlelib.php email_to_user(): Invalid address:  (From): noreply@localhost
+++ Error calling message processor email ++
+* line 507 of /lib/classes/message/manager.php: call to debugging()
+* line 382 of /lib/classes/message/manager.php: call to core\message\manager::call_processors()
+* line 349 of /lib/classes/message/manager.php: call to core\message\manager::send_message_to_processors()
+* line 343 of /lib/messagelib.php: call to core\message\manager::send_message()
+* line 3739 of /lib/enrollib.php: call to message_send()
+* line 38 of /enrol/manual/classes/user_enrolment_callbacks.php: call to enrol_plugin->send_course_welcome_message_to_user()
+* line ? of unknownfile: call to enrol_manual\user_enrolment_callbacks::send_course_welcome_message()
+* line 323 of /lib/classes/hook/manager.php: call to call_user_func()
+* line 2163 of /lib/enrollib.php: call to core\hook\manager->dispatch()
+* line 127 of Standard input code: call to enrol_plugin->enrol_user()
+smoke_estudiante1 -> SMOKE-A (student): ACTIVA
+++ email_to_user: Invalid noreply-email noreply@localhost ++
+* line 5710 of /lib/moodlelib.php: call to debugging()
+* line 102 of /message/output/email/message_output_email.php: call to email_to_user()
+* line 506 of /lib/classes/message/manager.php: call to message_output_email->send_message()
+* line 382 of /lib/classes/message/manager.php: call to core\message\manager::call_processors()
+* line 349 of /lib/classes/message/manager.php: call to core\message\manager::send_message_to_processors()
+* line 343 of /lib/messagelib.php: call to core\message\manager::send_message()
+* line 3739 of /lib/enrollib.php: call to message_send()
+* line 38 of /enrol/manual/classes/user_enrolment_callbacks.php: call to enrol_plugin->send_course_welcome_message_to_user()
+* line ? of unknownfile: call to enrol_manual\user_enrolment_callbacks::send_course_welcome_message()
+* line 323 of /lib/classes/hook/manager.php: call to call_user_func()
+* line 2163 of /lib/enrollib.php: call to core\hook\manager->dispatch()
+* line 127 of Standard input code: call to enrol_plugin->enrol_user()
+Error: lib/moodlelib.php email_to_user(): Invalid address:  (From): noreply@localhost
+++ Error calling message processor email ++
+* line 507 of /lib/classes/message/manager.php: call to debugging()
+* line 382 of /lib/classes/message/manager.php: call to core\message\manager::call_processors()
+* line 349 of /lib/classes/message/manager.php: call to core\message\manager::send_message_to_processors()
+* line 343 of /lib/messagelib.php: call to core\message\manager::send_message()
+* line 3739 of /lib/enrollib.php: call to message_send()
+* line 38 of /enrol/manual/classes/user_enrolment_callbacks.php: call to enrol_plugin->send_course_welcome_message_to_user()
+* line ? of unknownfile: call to enrol_manual\user_enrolment_callbacks::send_course_welcome_message()
+* line 323 of /lib/classes/hook/manager.php: call to call_user_func()
+* line 2163 of /lib/enrollib.php: call to core\hook\manager->dispatch()
+* line 127 of Standard input code: call to enrol_plugin->enrol_user()
+smoke_estudiante2 -> SMOKE-B (student): ACTIVA
+
+===== PERMISOS =====
+
+Usuario: smoke_estudiante1
+view: PERMITIDO
+post: PERMITIDO
+comment: PERMITIDO
+react: PERMITIDO
+viewmarketplace: PERMITIDO
+
+Usuario: smoke_estudiante2
+view: PERMITIDO
+post: PERMITIDO
+comment: PERMITIDO
+react: PERMITIDO
+viewmarketplace: PERMITIDO

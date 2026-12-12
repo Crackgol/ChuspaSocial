@@ -1,0 +1,17 @@
+===== PLUGIN INSTALADO =====
+Componente: local_chuspasocial
+Version instalada: 2026111200
+Version del codigo: 2026111200
+Release: 0.1.0
+
+===== TABLAS REQUERIDAS =====
+mdl_local_chuspasocial_post: EXISTE
+mdl_local_chuspasocial_comment: EXISTE
+mdl_local_chuspasocial_reaction: EXISTE
+mdl_local_chuspasocial_listing: EXISTE
+mdl_local_chuspasocial_lstcourse: EXISTE
+mdl_local_chuspasocial_report: EXISTE
+mdl_local_chuspasocial_follow: EXISTE
+
+===== RESULTADO =====
+Tablas existentes: 7/7

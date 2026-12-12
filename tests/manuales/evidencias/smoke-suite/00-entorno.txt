@@ -1,0 +1,18 @@
+===== COMMIT PROBADO =====
+4ccd2d8258e2a13d3731bde0bda933066fd301b4
+===== SISTEMA OPERATIVO =====
+PRETTY_NAME="Linux Mint 22.3"
+===== PHP =====
+PHP 8.3.6 (cli) (built: Oct 19 2026 15:16:58) (NTS)
+Copyright (c) The PHP Group
+===== BASE DE DATOS =====
+mariadb  Ver 15.1 Distrib 10.11.14-MariaDB, for debian-linux-gnu (x86_64) using  EditLine wrapper
+===== NAVEGADOR =====
+Mozilla Firefox 159.0
+===== MAX INPUT VARS CLI =====
+5000
+===== MODULOS AMD =====
+src/amd/build/comments.min.js
+src/amd/build/reactions.min.js
+src/amd/build/report.min.js
+src/amd/build/wall.min.js
