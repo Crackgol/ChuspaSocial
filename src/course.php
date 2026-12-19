@@ -72,7 +72,13 @@ if ($data = $form->get_data()) {
     $content = $data->content['text'];
     $format = $data->content['format'];
 
-    post_service::create_post($courseid, $content, $format);
+    $post = post_service::create_post($courseid, $content, $format);
+
+    // Guardar como anuncio oficial si se marco la casilla y el usuario tiene permiso.
+    // Se actualiza solo el tipo para no alterar timemodified (la publicacion no debe verse como editada).
+    if (!empty($data->announcement) && post_service::can_post_announcement($courseid)) {
+        $DB->set_field(post::TABLE, 'type', post::TYPE_ANNOUNCEMENT, ['id' => $post->get('id')]);
+    }
 
     // Evitar que se duplique la publicacion al actualizar la pagina.
     redirect($pageurl);
