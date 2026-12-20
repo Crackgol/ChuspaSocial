@@ -28,6 +28,7 @@ use local_chuspasocial\external\post_exporter;
 use local_chuspasocial\form\post_form;
 use local_chuspasocial\local\persistent\post;
 use local_chuspasocial\local\post_service;
+use local_chuspasocial\local\reaction_service;
 
 require_login();
 
@@ -79,6 +80,11 @@ foreach (post_service::get_general_feed($page, $perpage) as $item) {
 // Most recent posts first.
 usort($records, fn($a, $b) => (int) $b->timecreated <=> (int) $a->timecreated);
 
+// Load reaction counts and the current user's reactions in batch.
+$postids = array_map(fn($record) => (int) $record->id, $records);
+$counts = reaction_service::count_for_posts($postids);
+$mine = reaction_service::has_reacted_many($postids);
+
 // Export each post with the data that the wall template needs.
 $posts = [];
 foreach ($records as $record) {
@@ -93,7 +99,12 @@ foreach ($records as $record) {
         $postcontext = $context;
     }
 
-    $exporter = new post_exporter($record, ['context' => $postcontext, 'author' => $author]);
+    $exporter = new post_exporter($record, [
+        'context' => $postcontext,
+        'author' => $author,
+        'reactions' => (int) ($counts[$record->id] ?? 0),
+        'hasreacted' => (bool) ($mine[$record->id] ?? false),
+    ]);
     $data = (array) $exporter->export($OUTPUT);
 
     // The exporter gives the raw content: format it for the template.
