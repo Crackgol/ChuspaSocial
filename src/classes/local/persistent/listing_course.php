@@ -1,17 +1,18 @@
 <?php
-// Este archivo forma parte de Moodle: https://moodle.org/
+// This file is part of Moodle - https://moodle.org/
 //
-// Moodle es software libre: puedes redistribuirlo o modificarlo
-// bajo los términos de la Licencia Pública General GNU publicada por
-// la Free Software Foundation, ya sea la versión 3 de la licencia
-// o cualquier versión posterior.
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
 //
-// Este software se distribuye con la esperanza de que sea útil,
-// pero SIN NINGUNA GARANTÍA; ni siquiera la garantía implícita de
-// COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO PARTICULAR.
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
 //
-// Deberías haber recibido una copia de la Licencia Pública General GNU
-// junto con Moodle. Si no es así, consulta https://www.gnu.org/licenses/.
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 namespace local_chuspasocial\local\persistent;
 
