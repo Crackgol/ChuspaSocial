@@ -2,7 +2,7 @@
     "name": "sis-inf/chuspasocial",
     "description": "Red social academica y marketplace de libros integrados en Moodle.",
     "type": "project",
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "require": {
         "php": ">=8.1"
     },
