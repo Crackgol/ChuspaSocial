@@ -28,6 +28,7 @@
 require_once(__DIR__ . '/../../config.php');
 
 use core\output\notification;
+use local_chuspasocial\local\persistent\report;
 use local_chuspasocial\local\report_service;
 
 require_login();
@@ -57,11 +58,24 @@ if ($reportid) {
     );
 }
 
-$reports = $DB->get_records(
+// Pending reports, including the legacy 'open' value. The status column is char.
+[$statussql, $statusparams] = $DB->get_in_or_equal([(string) report::STATUS_PENDING, 'open']);
+$reports = $DB->get_records_select(
     'local_chuspasocial_report',
-    ['status' => 'open'],
+    "status $statussql",
+    $statusparams,
     'timecreated ASC'
 );
+
+// Preload the reported items in batches to avoid one query per report.
+$itemids = ['post' => [], 'comment' => [], 'listing' => []];
+foreach ($reports as $report) {
+    $itemids[$report->itemtype][] = $report->itemid;
+}
+$comments = $DB->get_records_list('local_chuspasocial_comment', 'id', $itemids['comment']);
+$postids = array_unique(array_merge($itemids['post'], array_column($comments, 'postid')));
+$posts = $DB->get_records_list('local_chuspasocial_post', 'id', $postids);
+$listings = $DB->get_records_list('local_chuspasocial_listing', 'id', $itemids['listing']);
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('openreports', 'local_chuspasocial'));
@@ -90,7 +104,7 @@ if ($reports) {
         $summary = null;
         $itemurl = null;
         if ($report->itemtype === 'post') {
-            $post = $DB->get_record('local_chuspasocial_post', ['id' => $report->itemid]);
+            $post = $posts[$report->itemid] ?? null;
             if ($post) {
                 $summary = content_to_text($post->content, $post->contentformat);
                 $itemurl = $post->courseid
@@ -98,10 +112,10 @@ if ($reports) {
                     : new moodle_url('/local/chuspasocial/index.php');
             }
         } else if ($report->itemtype === 'comment') {
-            $comment = $DB->get_record('local_chuspasocial_comment', ['id' => $report->itemid]);
+            $comment = $comments[$report->itemid] ?? null;
             if ($comment) {
                 $summary = content_to_text($comment->content, $comment->contentformat);
-                $post = $DB->get_record('local_chuspasocial_post', ['id' => $comment->postid]);
+                $post = $posts[$comment->postid] ?? null;
                 if ($post) {
                     $itemurl = $post->courseid
                         ? new moodle_url('/local/chuspasocial/course.php', ['id' => $post->courseid])
@@ -109,7 +123,7 @@ if ($reports) {
                 }
             }
         } else if ($report->itemtype === 'listing') {
-            $listing = $DB->get_record('local_chuspasocial_listing', ['id' => $report->itemid]);
+            $listing = $listings[$report->itemid] ?? null;
             if ($listing) {
                 $summary = $listing->title;
                 $itemurl = new moodle_url('/local/chuspasocial/listing.php', ['id' => $listing->id]);
