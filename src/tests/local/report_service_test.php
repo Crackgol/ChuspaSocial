@@ -16,6 +16,8 @@
 
 namespace local_chuspasocial\local;
 
+use local_chuspasocial\local\persistent\report;
+
 /**
  * Pruebas unitarias para report_service::create_report()
  *
@@ -83,7 +85,7 @@ class report_service_test extends \advanced_testcase {
             'itemid' => $itemid,
             'reporterid' => $reporterid,
             'reason' => 'Contenido inapropiado',
-            'status' => 'open',
+            'status' => report::STATUS_PENDING,
             'timecreated' => time(),
         ]);
     }
@@ -145,7 +147,7 @@ class report_service_test extends \advanced_testcase {
         report_service::resolve_and_hide($reportid);
 
         $report = $DB->get_record('local_chuspasocial_report', ['id' => $reportid]);
-        $this->assertEquals('resolved', $report->status);
+        $this->assertEquals(report::STATUS_ACTIONED, $report->status);
         $this->assertEquals($moderator->id, $report->resolvedby);
         $this->assertNotEmpty($report->timeresolved);
         $this->assertEquals(1, $DB->get_field('local_chuspasocial_post', 'hidden', ['id' => $postid]));
@@ -173,6 +175,6 @@ class report_service_test extends \advanced_testcase {
         }
 
         $report = $DB->get_record('local_chuspasocial_report', ['id' => $reportid]);
-        $this->assertEquals('open', $report->status);
+        $this->assertEquals(report::STATUS_PENDING, $report->status);
     }
 }
