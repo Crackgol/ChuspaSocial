@@ -37,13 +37,14 @@ class follow_persistent_test extends advanced_testcase {
      * Crea una relación de seguimiento de prueba.
      *
      * @param int $userid Usuario que sigue.
-     * @param int $followeduserid Usuario seguido.
+     * @param int $followedid Usuario seguido.
      * @return follow
      */
-    private function create_test_follow(int $userid, int $followeduserid): follow {
+    private function create_test_follow(int $userid, int $followedid): follow {
         $record = new \stdClass();
         $record->userid = $userid;
-        $record->followeduserid = $followeduserid;
+        $record->itemtype = 'user';
+        $record->itemid = $followedid;
 
         $follow = new follow(0, $record);
         $follow->create();
@@ -91,7 +92,8 @@ class follow_persistent_test extends advanced_testcase {
 
         $follow = $this->create_test_follow($user->id, $followeduser->id);
 
-        $this->assertEquals($followeduser->id, $follow->get('followeduserid'));
+        $this->assertSame('user', $follow->get('itemtype'));
+        $this->assertEquals($followeduser->id, $follow->get('itemid'));
     }
 
     /**
