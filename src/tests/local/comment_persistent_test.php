@@ -64,8 +64,7 @@ class comment_persistent_test extends advanced_testcase {
         global $DB;
 
         $user = $this->getDataGenerator()->create_user();
-        $post = $this->getDataGenerator()->create_record(
-            'local_chuspasocial_post',
+        $post = $this->getDataGenerator()->get_plugin_generator('local_chuspasocial')->create_post(
             [
                 'userid' => $user->id,
                 'courseid' => 0,
@@ -78,7 +77,7 @@ class comment_persistent_test extends advanced_testcase {
             ]
         );
 
-        $comment = $this->create_test_comment($user->id, $post->id);
+        $comment = $this->create_test_comment($user->id, $post->get('id'));
 
         $this->assertGreaterThan(0, $comment->get('id'));
         $this->assertTrue(
@@ -93,8 +92,7 @@ class comment_persistent_test extends advanced_testcase {
      */
     public function test_retrieve_existing_comment(): void {
         $user = $this->getDataGenerator()->create_user();
-        $post = $this->getDataGenerator()->create_record(
-            'local_chuspasocial_post',
+        $post = $this->getDataGenerator()->get_plugin_generator('local_chuspasocial')->create_post(
             [
                 'userid' => $user->id,
                 'courseid' => 0,
@@ -107,7 +105,7 @@ class comment_persistent_test extends advanced_testcase {
             ]
         );
 
-        $created = $this->create_test_comment($user->id, $post->id);
+        $created = $this->create_test_comment($user->id, $post->get('id'));
         $retrieved = new comment($created->get('id'));
 
         $this->assertEquals($created->get('id'), $retrieved->get('id'));
@@ -118,8 +116,7 @@ class comment_persistent_test extends advanced_testcase {
      */
     public function test_comment_post_association(): void {
         $user = $this->getDataGenerator()->create_user();
-        $post = $this->getDataGenerator()->create_record(
-            'local_chuspasocial_post',
+        $post = $this->getDataGenerator()->get_plugin_generator('local_chuspasocial')->create_post(
             [
                 'userid' => $user->id,
                 'courseid' => 0,
@@ -132,10 +129,10 @@ class comment_persistent_test extends advanced_testcase {
             ]
         );
 
-        $created = $this->create_test_comment($user->id, $post->id);
+        $created = $this->create_test_comment($user->id, $post->get('id'));
         $retrieved = new comment($created->get('id'));
 
-        $this->assertEquals($post->id, $retrieved->get('postid'));
+        $this->assertEquals($post->get('id'), $retrieved->get('postid'));
     }
 
     /**
@@ -143,8 +140,7 @@ class comment_persistent_test extends advanced_testcase {
      */
     public function test_comment_author_association(): void {
         $user = $this->getDataGenerator()->create_user();
-        $post = $this->getDataGenerator()->create_record(
-            'local_chuspasocial_post',
+        $post = $this->getDataGenerator()->get_plugin_generator('local_chuspasocial')->create_post(
             [
                 'userid' => $user->id,
                 'courseid' => 0,
@@ -157,7 +153,7 @@ class comment_persistent_test extends advanced_testcase {
             ]
         );
 
-        $created = $this->create_test_comment($user->id, $post->id);
+        $created = $this->create_test_comment($user->id, $post->get('id'));
         $retrieved = new comment($created->get('id'));
 
         $this->assertEquals($user->id, $retrieved->get('userid'));
