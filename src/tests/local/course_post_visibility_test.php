@@ -40,19 +40,26 @@ class course_post_visibility_test extends advanced_testcase {
      * @return \stdClass
      */
     private function create_test_post(int $userid, int $courseid): \stdClass {
-        return $this->getDataGenerator()->create_record(
-            'local_chuspasocial_post',
-            [
-                'userid' => $userid,
-                'courseid' => $courseid,
-                'type' => 'post',
-                'content' => 'Publicación de prueba',
-                'contentformat' => FORMAT_PLAIN,
-                'hidden' => 0,
-                'timecreated' => time(),
-                'timemodified' => time(),
-            ]
+        $generator = $this->getDataGenerator()->get_plugin_generator(
+            'local_chuspasocial'
         );
+
+        $post = $generator->create_post([
+            'userid' => $userid,
+            'courseid' => $courseid,
+            'type' => 'post',
+            'content' => 'Publicación de prueba',
+            'contentformat' => FORMAT_PLAIN,
+            'hidden' => 0,
+            'timecreated' => time(),
+            'timemodified' => time(),
+        ]);
+
+        return (object) [
+            'id' => $post->get('id'),
+            'userid' => $post->get('userid'),
+            'courseid' => $post->get('courseid'),
+        ];
     }
 
     /**
