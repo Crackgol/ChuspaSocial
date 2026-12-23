@@ -29,6 +29,7 @@ defined('MOODLE_INTERNAL') || die();
 
 use advanced_testcase;
 use core\hook\navigation\primary_extend;
+use core\navigation\views\primary;
 use navigation_node;
 
 /**
@@ -51,7 +52,10 @@ class hook_callbacks_test extends advanced_testcase {
      * @return navigation_node
      */
     private function extend_navigation(): navigation_node {
-        $primaryview = navigation_node::create_root_node();
+        $page = new \moodle_page();
+        $page->set_context(\context_system::instance());
+        $page->set_url('/');
+        $primaryview = new primary($page);
         $hook = $this->createMock(primary_extend::class);
         $hook->method('get_primaryview')->willReturn($primaryview);
         hook_callbacks::extend_primary_navigation($hook);
