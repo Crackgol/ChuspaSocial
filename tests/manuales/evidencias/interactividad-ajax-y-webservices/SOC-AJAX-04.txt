@@ -1,0 +1,68 @@
+# Evidencia SOC-AJAX-04
+
+- Fecha/hora (UTC): 2026-12-24T23:55:58.893Z
+- URL: http://localhost/moodle/local/chuspasocial/course.php?id=2
+
+## Pasos ejecutados
+1. Abrir course.php?id=2 como student1 y ejecutar window.__sinrecarga = true.
+2. Escribir "Gracias por compartir" en el campo de comentario de Post A y pulsar Enter.
+3. Revisar Network (filtro add_comment), la lista de comentarios y el campo.
+
+## Observación
+No se cargó el módulo comments.js en course.php; no se envió la petición y el comentario no se agregó. El campo conserva el texto.
+
+## Estado observado (resultado real)
+```json
+{
+  "antes": {
+    "amdModules": [],
+    "inputValue": ""
+  },
+  "despues": {
+    "inputValue": "Gracias por compartir",
+    "inputFocused": true,
+    "commentsCount": 0,
+    "placeholderText": [
+      "No comments yet"
+    ],
+    "sinrecarga": true,
+    "addCommentRequests": 0
+  },
+  "requestsAddComment": []
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "comentariosPostA": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-04.png
+
+## Estado asignado: Falla

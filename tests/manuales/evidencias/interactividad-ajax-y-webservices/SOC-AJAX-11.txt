@@ -1,0 +1,74 @@
+# Evidencia SOC-AJAX-11
+
+- Fecha/hora (UTC): 2026-12-24T23:56:49.528Z
+- URL: http://localhost/moodle/local/chuspasocial/course.php?id=2
+
+## Pasos ejecutados
+1. Iniciar sesión como student1 y abrir course.php?id=2 (AJAX1) con Network abierto; ejecutar window.__sinrecarga = true.
+2. Buscar y hacer clic en el botón "cargar más" [data-action="load-more"].
+3. Repetir el clic una segunda vez.
+4. Cerrar sesión, iniciar sesión como student2 (matriculado solo en AJAX2) e intentar abrir course.php?id=2 (AJAX1).
+
+## Observación
+El botón de cargar más no existe en el DOM (course.php no pasa nextpage a wall.mustache) y course.php no inicializa wall.js; no se envió ninguna petición get_posts. La parte de acceso de student2 sí fue denegada y no generó peticiones get_posts.
+
+## Estado observado (resultado real)
+```json
+{
+  "student1": {
+    "loadMoreButtons": 0,
+    "initialPosts": 20,
+    "getPostsRequests": 0,
+    "amdModules": [],
+    "sinrecarga": true
+  },
+  "student2": {
+    "httpStatus": 200,
+    "url": "http://localhost/moodle/enrol/index.php?id=2",
+    "getPostsRequests": 0,
+    "bodyExcerpt": "Skip to main content\nAJAXTEST\nHome\nDashboard\nMy courses\nChuspaSocial\nBooks\n1\nST\nCurso AJAX\nEnrolment options\nCurso AJAX\nCurso de pruebas manuales AJAX\nTeacher: Teacher One\nYou cannot enrol yourself in this course.\nContinue",
+    "denied": false
+  }
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[
+  {
+    "type": "log",
+    "text": "Starting Moodle session timeout warning."
+  }
+]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "publicacionesAjax1": "46"
+}
+```
+
+## Capturas
+- SOC-AJAX-11.png
+- SOC-AJAX-11-student2.png
+
+## Estado asignado: Falla

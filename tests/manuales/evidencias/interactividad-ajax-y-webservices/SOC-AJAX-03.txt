@@ -1,0 +1,67 @@
+# Evidencia SOC-AJAX-03
+
+- Fecha/hora (UTC): 2026-12-24T23:55:55.114Z
+- URL: http://localhost/moodle/local/chuspasocial/course.php?id=2
+
+## Pasos ejecutados
+1. Abrir course.php?id=2 como student1.
+2. Activar throttling Slow 3G en Network (CDP: latency 400 ms, 400 kbps).
+3. Hacer doble clic rápido en el botón de reacción de Post A.
+4. Esperar y desactivar el throttling.
+
+## Observación
+Sin módulo reactions.js inicializado no se envió ninguna petición; el botón no se deshabilitó y no hubo cambio de estado.
+
+## Estado observado (resultado real)
+```json
+{
+  "antes": {
+    "pressed": "false",
+    "count": "0"
+  },
+  "despues": {
+    "pressed": "false",
+    "count": "0",
+    "disabledAfter": false,
+    "disabledImmediately": false,
+    "sinrecarga": true,
+    "toggleReactionRequests": 0
+  },
+  "requestsToggleReaction": []
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "reaccionesPostA": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-03.png
+
+## Estado asignado: Falla

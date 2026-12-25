@@ -1,0 +1,73 @@
+# Evidencia SOC-AJAX-14
+
+- Fecha/hora (UTC): 2026-12-24T23:57:07.162Z
+- URL: http://localhost/moodle/local/chuspasocial/course.php?id=2
+
+## Pasos ejecutados
+1. Abrir course.php?id=2 como student1 con Post A sin reacción.
+2. Activar Offline en Network.
+3. Hacer clic en el botón de reacción y revisar el diálogo de error.
+4. Desactivar Offline y hacer un nuevo clic.
+
+## Observación
+Sin reactions.js inicializado no se envió petición, no apareció diálogo de error de Moodle y el estado no cambió; tras volver la conexión el nuevo clic tampoco envía petición ni cambia el estado.
+
+## Estado observado (resultado real)
+```json
+{
+  "antes": {
+    "pressed": "false",
+    "count": "0"
+  },
+  "offline": {
+    "pressed": "false",
+    "count": "0",
+    "disabled": false,
+    "errorDialogs": 0,
+    "bodyHasErrorText": false,
+    "requests": 0
+  },
+  "onlineClick": {
+    "pressed": "false",
+    "count": "0",
+    "disabled": false,
+    "requests": 0
+  }
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "reaccionesStudent1PostA": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-14-offline.png
+- SOC-AJAX-14-online.png
+
+## Estado asignado: Falla

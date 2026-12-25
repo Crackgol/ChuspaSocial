@@ -1,0 +1,64 @@
+# Evidencia SOC-AJAX-02
+
+- Fecha/hora (UTC): 2026-12-24T23:55:50.110Z
+- URL: http://localhost/moodle/local/chuspasocial/course.php?id=2
+
+## Pasos ejecutados
+1. Partir del estado final de SOC-AJAX-01 (reacción no activa, contador 0).
+2. Hacer clic de nuevo en el botón de reacción de Post A.
+3. Observar Network y el estado de aria-pressed y del contador.
+
+## Observación
+El clic de nuevo no envía ninguna petición toggle_reaction; el estado permanece aria-pressed=false y contador 0 porque el módulo reactions.js no está inicializado.
+
+## Estado observado (resultado real)
+```json
+{
+  "antes": {
+    "pressed": "false",
+    "count": "0"
+  },
+  "despues": {
+    "pressed": "false",
+    "count": "0",
+    "sinrecarga": true,
+    "toggleReactionRequests": 0
+  },
+  "requestsToggleReaction": []
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "reaccionesPostA": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-02.png
+
+## Estado asignado: Falla

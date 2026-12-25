@@ -1,0 +1,41 @@
+===== COMANDO 1: npx grunt amd (sin --force) =====
+Directorio: /mnt/c/xampp/htdocs/moodle (copia local de Moodle 4.5.15 con plugin en local/chuspasocial)
+Node usado: v22.11.0 (requisito de Moodle: >=22.11.0 <23)
+===== SALIDA (resumen) =====
+Running "ignorefiles" task
+
+Running "eslint:amd" (eslint) task
+Browserslist: caniuse-lite is outdated. Please run:
+  npx browserslist@latest --update-db
+...
+  156415 errors and 0 warnings potentially fixable with the `--fix` option.
+
+Warning: Task "eslint:amd" failed. Use --force to continue.
+
+Aborted due to warnings.
+
+Codigo de salida: 3 (Task eslint:amd failed; abortado antes de compilar)
+Causa observada: errores masivos de linebreak-style CRLF/LF en el checkout de Moodle sobre NTFS.
+
+===== SHA256 amd/build ANTES de grunt =====
+444c057020cf28472a6aaf0ec1704769224db7f0abe92a9ccdc25a3abc098032  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/comments.min.js
+a2c3dd51b66c19b600c7d6f5c8dc8e231caf9234ddf1cb1e1745a9bc2eaaf94b  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/follow.min.js
+e9f09573cbee7b8a9448d60c49d38cdafcebf0209ad3709bb57658f0787a1662  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/reactions.min.js
+0dd3b665ed251e42017312dc29cc94ee9f5a28a4b70d5a453db3642949afe07a  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/report.min.js
+e3745ad238db65c4cfa1020da3eee4ee5b270e459d5a5dc05c95a9d080ac2fd4  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/wall.min.js
+
+===== mtime amd/build ANTES =====
+total 20
+drwxrwxrwx 1 crackgol37 crackgol37 4096 2026-12-24 19:45:52.000000000 -0400 .
+drwxrwxrwx 1 crackgol37 crackgol37 4096 2026-12-10 17:44:50.000000000 -0400 ..
+-rwxrwxrwx 1 crackgol37 crackgol37 2113 2026-12-10 17:44:50.000000000 -0400 comments.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 1086 2026-12-24 19:45:52.000000000 -0400 follow.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 1338 2026-12-10 17:44:50.000000000 -0400 reactions.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 1995 2026-12-10 17:44:50.000000000 -0400 report.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 2490 2026-12-10 17:44:50.000000000 -0400 wall.min.js
+
+===== git ls-tree follow.min.js en el commit probado =====
+100644 blob 3e8c238e90b87c325c3d9c584c080a74626debde	src/amd/build/follow.min.js
+
+===== git log del archivo follow.min.js =====
+dc638ee chore(frontend): generar build minificado de follow.js en amd/build (#1610)

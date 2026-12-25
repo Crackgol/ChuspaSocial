@@ -1,0 +1,25 @@
+===== COMANDO =====
+ls -la moodle/local/chuspasocial/amd/build/
+===== SALIDA =====
+total 20
+drwxrwxrwx 1 crackgol37 crackgol37 4096 Dec 24 19:45 .
+drwxrwxrwx 1 crackgol37 crackgol37 4096 Dec 10 17:44 ..
+-rwxrwxrwx 1 crackgol37 crackgol37 2113 Dec 10 17:44 comments.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 1086 Dec 24 19:45 follow.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 1338 Dec 10 17:44 reactions.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 1995 Dec 10 17:44 report.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 2490 Dec 10 17:44 wall.min.js
+
+===== SHA256 =====
+444c057020cf28472a6aaf0ec1704769224db7f0abe92a9ccdc25a3abc098032  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/comments.min.js
+a2c3dd51b66c19b600c7d6f5c8dc8e231caf9234ddf1cb1e1745a9bc2eaaf94b  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/follow.min.js
+e9f09573cbee7b8a9448d60c49d38cdafcebf0209ad3709bb57658f0787a1662  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/reactions.min.js
+0dd3b665ed251e42017312dc29cc94ee9f5a28a4b70d5a453db3642949afe07a  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/report.min.js
+e3745ad238db65c4cfa1020da3eee4ee5b270e459d5a5dc05c95a9d080ac2fd4  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/wall.min.js
+
+===== ARCHIVOS COMPILADOS EN EL COMMIT PROBADO (git ls-tree) =====
+src/amd/build/comments.min.js
+src/amd/build/follow.min.js
+src/amd/build/reactions.min.js
+src/amd/build/report.min.js
+src/amd/build/wall.min.js

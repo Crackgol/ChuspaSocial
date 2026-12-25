@@ -1,0 +1,118 @@
+# Evidencia SOC-AJAX-09
+
+- Fecha/hora (UTC): 2026-12-24T23:56:28.947Z
+- URL: http://localhost/moodle/local/chuspasocial/index.php
+
+## Pasos ejecutados
+1. Iniciar sesión como student1 y abrir index.php (muro general, donde aparece Post A y está inicializado report.js).
+2. Hacer clic en el botón de reportar de Post A; se abre la ventana modal.
+3. Escribir el motivo "Contenido ofensivo de prueba" en el área de texto.
+4. Pulsar el botón de enviar del modal con Network abierto.
+
+## Observación
+El modal se abrió y se envió la petición local_chuspasocial_report_item, pero report.js envía args {itemid, reason} sin itemtype y el servicio exige itemtype; Moodle responde HTTP 200 con error:true (invalidparameter) y no se crea el reporte. El modal se cierra y no aparece toast de éxito.
+
+## Estado observado (resultado real)
+```json
+{
+  "modalOpened": 1,
+  "textareaVisible": 1,
+  "modalsOpenAfter": 0,
+  "toasts": [],
+  "reportRequests": [
+    {
+      "method": "POST",
+      "url": "http://localhost/moodle/lib/ajax/service.php?sesskey=a8Gipwbq2d&info=local_chuspasocial_report_item",
+      "info": "local_chuspasocial_report_item",
+      "postData": "[{\"index\":0,\"methodname\":\"local_chuspasocial_report_item\",\"args\":{\"itemid\":46,\"reason\":\"Contenido ofensivo de prueba\"}}]"
+    }
+  ],
+  "reportResponses": [
+    {
+      "status": 200,
+      "url": "http://localhost/moodle/lib/ajax/service.php?sesskey=a8Gipwbq2d&info=local_chuspasocial_report_item",
+      "info": "local_chuspasocial_report_item",
+      "body": "[{\"error\":true,\"exception\":{\"message\":\"Invalid parameter value detected\",\"errorcode\":\"invalidparameter\",\"backtrace\":\"* line 345 of \\\\lib\\\\external\\\\classes\\\\external_api.php: core\\\\exception\\\\invalid_parameter_exception thrown\\n* line ? of unknownfile: call to core_external\\\\external_api::validate_parameters()\\n* line 228 of \\\\lib\\\\external\\\\classes\\\\external_api.php: call to call_user_func()\\n* line 83 of \\\\lib\\\\ajax\\\\service.php: call to core_external\\\\external_api::call_external_function()\\n\",\"link\":\"http:\\/\\/localhost\\/moodle\\/local\\/chuspasocial\\/index.php\",\"moreinfourl\":\"https:\\/\\/docs.moodle.org\\/405\\/en\\/error\\/debug\\/invalidparameter\",\"debuginfo\":\"Missing required key in single structure: itemtype\\r\\nError code: invalidparameter\"}}]",
+      "parsed": [
+        {
+          "error": true,
+          "exception": {
+            "message": "Invalid parameter value detected",
+            "errorcode": "invalidparameter",
+            "backtrace": "* line 345 of \\lib\\external\\classes\\external_api.php: core\\exception\\invalid_parameter_exception thrown\n* line ? of unknownfile: call to core_external\\external_api::validate_parameters()\n* line 228 of \\lib\\external\\classes\\external_api.php: call to call_user_func()\n* line 83 of \\lib\\ajax\\service.php: call to core_external\\external_api::call_external_function()\n",
+            "link": "http://localhost/moodle/local/chuspasocial/index.php",
+            "moreinfourl": "https://docs.moodle.org/405/en/error/debug/invalidparameter",
+            "debuginfo": "Missing required key in single structure: itemtype\r\nError code: invalidparameter"
+          }
+        }
+      ]
+    }
+  ],
+  "bodyHasMissingItemtype": true,
+  "visibleErrorText": "Skip to main content\nAJAXTEST\nHome\nDashboard\nMy courses\nChuspaSocial\nBooks\n1\nSO\nChuspaSocial\nPost content\nEdit\nView\nInsert\nFormat\nTools\nTable\nHelp\np\n0 words\nBuild with\n\nPost images\n\nPost images\nMaximum file size: 40 MB, maximum number of files: 4\nFiles\nYou can drag and drop files here to add them.\n\n\nAccepted file types:\n\nFile .webp\nImage (JPEG) .jpg\nImage (PNG) .png\nTags\nSelected items:\nNo selection\n▼\nTeacher One\n25 December 2026, 12:52 AM\nPost A\n 0 Report content\nComments\nNo comments yet\nTeacher One\n25 December 2026, 12:51 AM\nPublicación AJAX #1\n 0 Report content\nComments\nNo comments yet\nTeacher One\n25 December 2026, 12:50 AM\nPublicación AJAX #2\n 0 Report content\nComments\nNo comments yet\nTeacher One\n25 December 2026, 12:49 AM\nPublicación AJAX #3\n 0 Report content\nComments\nNo comments yet\n",
+  "responseError": true
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[
+  {
+    "method": "POST",
+    "url": "http://localhost/moodle/lib/ajax/service.php?sesskey=a8Gipwbq2d&info=local_chuspasocial_report_item",
+    "info": "local_chuspasocial_report_item",
+    "postData": "[{\"index\":0,\"methodname\":\"local_chuspasocial_report_item\",\"args\":{\"itemid\":46,\"reason\":\"Contenido ofensivo de prueba\"}}]"
+  }
+]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[
+  {
+    "status": 200,
+    "url": "http://localhost/moodle/lib/ajax/service.php?sesskey=a8Gipwbq2d&info=local_chuspasocial_report_item",
+    "info": "local_chuspasocial_report_item",
+    "body": "[{\"error\":true,\"exception\":{\"message\":\"Invalid parameter value detected\",\"errorcode\":\"invalidparameter\",\"backtrace\":\"* line 345 of \\\\lib\\\\external\\\\classes\\\\external_api.php: core\\\\exception\\\\invalid_parameter_exception thrown\\n* line ? of unknownfile: call to core_external\\\\external_api::validate_parameters()\\n* line 228 of \\\\lib\\\\external\\\\classes\\\\external_api.php: call to call_user_func()\\n* line 83 of \\\\lib\\\\ajax\\\\service.php: call to core_external\\\\external_api::call_external_function()\\n\",\"link\":\"http:\\/\\/localhost\\/moodle\\/local\\/chuspasocial\\/index.php\",\"moreinfourl\":\"https:\\/\\/docs.moodle.org\\/405\\/en\\/error\\/debug\\/invalidparameter\",\"debuginfo\":\"Missing required key in single structure: itemtype\\r\\nError code: invalidparameter\"}}]",
+    "parsed": [
+      {
+        "error": true,
+        "exception": {
+          "message": "Invalid parameter value detected",
+          "errorcode": "invalidparameter",
+          "backtrace": "* line 345 of \\lib\\external\\classes\\external_api.php: core\\exception\\invalid_parameter_exception thrown\n* line ? of unknownfile: call to core_external\\external_api::validate_parameters()\n* line 228 of \\lib\\external\\classes\\external_api.php: call to call_user_func()\n* line 83 of \\lib\\ajax\\service.php: call to core_external\\external_api::call_external_function()\n",
+          "link": "http://localhost/moodle/local/chuspasocial/index.php",
+          "moreinfourl": "https://docs.moodle.org/405/en/error/debug/invalidparameter",
+          "debuginfo": "Missing required key in single structure: itemtype\r\nError code: invalidparameter"
+        }
+      }
+    ]
+  }
+]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "reportes": "0",
+  "reportesPostA": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-09.png
+
+## Estado asignado: Falla

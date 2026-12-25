@@ -1,0 +1,58 @@
+# Evidencia SOC-AJAX-05
+
+- Fecha/hora (UTC): 2026-12-24T23:56:02.278Z
+- URL: http://localhost/moodle/local/chuspasocial/course.php?id=2
+
+## Pasos ejecutados
+1. Abrir course.php?id=2 como student1 con captura de Network.
+2. Pulsar Enter con el campo de comentario vacío.
+3. Escribir tres espacios ("   ") y pulsar Enter.
+
+## Observación
+No se envió ninguna petición ni se agregó comentario; no aparecieron errores. Se observa que comments.js no está inicializado en la página (ver bug de SOC-AJAX-04).
+
+## Estado observado (resultado real)
+```json
+{
+  "inputValue": "   ",
+  "commentsCount": 0,
+  "addCommentRequests": 0,
+  "consoleMessages": [],
+  "pageErrors": []
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "comentariosPostA": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-05.png
+
+## Estado asignado: Pasa

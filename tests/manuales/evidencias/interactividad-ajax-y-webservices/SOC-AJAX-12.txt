@@ -1,0 +1,56 @@
+# Evidencia SOC-AJAX-12
+
+- Fecha/hora (UTC): 2026-12-24T23:56:56.732Z
+- URL: http://localhost/moodle/local/chuspasocial/course.php?id=2
+
+## Pasos ejecutados
+1. Iniciar sesión como student1 y abrir course.php?id=2 (AJAX1).
+2. Intentar cargar páginas con el botón "cargar más" hasta agotar las publicaciones.
+3. Hacer un último clic en el botón si todavía existe.
+
+## Observación
+No existe el botón [data-action="load-more"] en course.php, por lo que no se puede avanzar de página ni realizar el último clic. Caso bloqueado por el defecto observado en SOC-AJAX-11.
+
+## Estado observado (resultado real)
+```json
+{
+  "loadMoreButtons": 0,
+  "publicacionesMostradas": 20,
+  "getPostsRequests": 0
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "publicacionesAjax1": "46"
+}
+```
+
+## Capturas
+- SOC-AJAX-12.png
+
+## Estado asignado: Bloqueado

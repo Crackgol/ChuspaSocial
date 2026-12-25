@@ -1,0 +1,42 @@
+===== COMMIT PROBADO =====
+c99ae3417f78b15c30df1b2d2eeea796887b7988
+
+===== RAMA =====
+test/ejecucion-interactividad-ajax
+
+===== SISTEMA OPERATIVO =====
+Windows 11 Home 10.0.26300 (servidor XAMPP y navegador)
+Linux DESKTOP-GV3USMB 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+
+===== MOODLE =====
+4.5.15 (Build: 20261005) - version 2024100715
+
+===== PHP =====
+PHP 8.2.12 (cli) (built: Oct 24 2023 21:15:15) (ZTS Visual C++ 2019 x64)
+Copyright (c) The PHP Group
+
+===== BASE DE DATOS =====
+MariaDB 10.11.19-MariaDB
+
+===== NAVEGADOR =====
+Google Chrome 159.0.8154.113
+
+===== PLUGIN =====
+version=2026111200
+release=0.1.0
+
+===== URL LOCAL =====
+http://localhost/moodle
+
+===== IDIOMA / DEPURACION =====
+debug=32767
+debugdisplay=1
+guestloginbutton=1
+lang=en
+
+===== MODULOS AMD EN EL COMMIT PROBADO =====
+src/amd/build/comments.min.js
+src/amd/build/follow.min.js
+src/amd/build/reactions.min.js
+src/amd/build/report.min.js
+src/amd/build/wall.min.js

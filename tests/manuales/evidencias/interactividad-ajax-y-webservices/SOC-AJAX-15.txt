@@ -1,0 +1,99 @@
+# Evidencia SOC-AJAX-15
+
+- Fecha/hora (UTC): 2026-12-24T23:57:11.579Z
+- URL: http://localhost/moodle/local/chuspasocial/index.php
+
+## Pasos ejecutados
+1. Iniciar sesión como student1 y abrir index.php con captura de Network.
+2. Ejecutar en Console: require(['core/ajax'], (Ajax) => Ajax.call([{methodname: 'local_chuspasocial_toggle_reaction', args: {postid: 99999999}}])[0].then(console.log).catch(e => console.log('ERROR', e.errorcode, e.message))).
+3. Revisar el cuerpo de la respuesta HTTP y el mensaje en Console.
+
+## Observación
+La petición responde HTTP 200 con error:true y objeto exception; la promesa se rechaza e imprime ERROR en Console; no se crea ninguna reacción para postid 99999999.
+
+## Estado observado (resultado real)
+```json
+{
+  "requests": 1,
+  "responses": 1,
+  "httpStatus": 200,
+  "error": true,
+  "exceptionPresent": true,
+  "exception": {
+    "message": "Can't find data record in database table local_chuspasocial_post.",
+    "errorcode": "invalidrecord",
+    "backtrace": "* line 1662 of \\lib\\dml\\moodle_database.php: dml_missing_record_exception thrown\n* line 1638 of \\lib\\dml\\moodle_database.php: call to moodle_database->get_record_select()\n* line 92 of \\local\\chuspasocial\\classes\\external\\toggle_reaction.php: call to moodle_database->get_record()\n* line ? of unknownfile: call to local_chuspasocial\\external\\toggle_reaction::execute()\n* line 253 of \\lib\\external\\classes\\external_api.php: call to call_user_func_array()\n* line 83 of \\lib\\ajax\\service.php: call to core_external\\external_api::call_external_function()\n",
+    "link": "http://localhost/moodle/local/chuspasocial/index.php",
+    "moreinfourl": "https://docs.moodle.org/405/en/error/moodle/invalidrecord",
+    "debuginfo": "SELECT * FROM {local_chuspasocial_post} WHERE id = ?\n[array (\n  0 => 99999999,\n)]\r\nError code: invalidrecord"
+  },
+  "consoleHasError": true
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[
+  {
+    "method": "POST",
+    "url": "http://localhost/moodle/lib/ajax/service.php?sesskey=9El49YAHe7&info=local_chuspasocial_toggle_reaction",
+    "info": "local_chuspasocial_toggle_reaction",
+    "postData": "[{\"index\":0,\"methodname\":\"local_chuspasocial_toggle_reaction\",\"args\":{\"postid\":99999999}}]"
+  }
+]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[
+  {
+    "status": 200,
+    "url": "http://localhost/moodle/lib/ajax/service.php?sesskey=9El49YAHe7&info=local_chuspasocial_toggle_reaction",
+    "info": "local_chuspasocial_toggle_reaction",
+    "body": "[{\"error\":true,\"exception\":{\"message\":\"Can't find data record in database table local_chuspasocial_post.\",\"errorcode\":\"invalidrecord\",\"backtrace\":\"* line 1662 of \\\\lib\\\\dml\\\\moodle_database.php: dml_missing_record_exception thrown\\n* line 1638 of \\\\lib\\\\dml\\\\moodle_database.php: call to moodle_database->get_record_select()\\n* line 92 of \\\\local\\\\chuspasocial\\\\classes\\\\external\\\\toggle_reaction.php: call to moodle_database->get_record()\\n* line ? of unknownfile: call to local_chuspasocial\\\\external\\\\toggle_reaction::execute()\\n* line 253 of \\\\lib\\\\external\\\\classes\\\\external_api.php: call to call_user_func_array()\\n* line 83 of \\\\lib\\\\ajax\\\\service.php: call to core_external\\\\external_api::call_external_function()\\n\",\"link\":\"http:\\/\\/localhost\\/moodle\\/local\\/chuspasocial\\/index.php\",\"moreinfourl\":\"https:\\/\\/docs.moodle.org\\/405\\/en\\/error\\/moodle\\/invalidrecord\",\"debuginfo\":\"SELECT * FROM {local_chuspasocial_post} WHERE id = ?\\n[array (\\n  0 => 99999999,\\n)]\\r\\nError code: invalidrecord\"}}]",
+    "parsed": [
+      {
+        "error": true,
+        "exception": {
+          "message": "Can't find data record in database table local_chuspasocial_post.",
+          "errorcode": "invalidrecord",
+          "backtrace": "* line 1662 of \\lib\\dml\\moodle_database.php: dml_missing_record_exception thrown\n* line 1638 of \\lib\\dml\\moodle_database.php: call to moodle_database->get_record_select()\n* line 92 of \\local\\chuspasocial\\classes\\external\\toggle_reaction.php: call to moodle_database->get_record()\n* line ? of unknownfile: call to local_chuspasocial\\external\\toggle_reaction::execute()\n* line 253 of \\lib\\external\\classes\\external_api.php: call to call_user_func_array()\n* line 83 of \\lib\\ajax\\service.php: call to core_external\\external_api::call_external_function()\n",
+          "link": "http://localhost/moodle/local/chuspasocial/index.php",
+          "moreinfourl": "https://docs.moodle.org/405/en/error/moodle/invalidrecord",
+          "debuginfo": "SELECT * FROM {local_chuspasocial_post} WHERE id = ?\n[array (\n  0 => 99999999,\n)]\r\nError code: invalidrecord"
+        }
+      }
+    ]
+  }
+]
+```
+
+## Consola del navegador
+```json
+[
+  {
+    "type": "log",
+    "text": "ERROR invalidrecord Can't find data record in database table local_chuspasocial_post."
+  }
+]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "reaccionesPost99999999": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-15.png
+
+## Estado asignado: Pasa

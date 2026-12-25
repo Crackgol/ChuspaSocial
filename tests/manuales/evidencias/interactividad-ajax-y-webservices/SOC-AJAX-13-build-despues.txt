@@ -1,0 +1,40 @@
+===== COMANDO: npx grunt amd --force (despues de fallo de eslint) =====
+Directorio: /mnt/c/xampp/htdocs/moodle
+Node usado: v22.11.0
+===== SALIDA (resumen) =====
+Running "ignorefiles" task
+
+Running "eslint:amd" (eslint) task
+Browserslist: caniuse-lite is outdated. Please run:
+  npx browserslist@latest --update-db
+  Why you should do it regularly: https://github.com/browserslist/browserslist#browsers-data-updating
+
+/mnt/c/xampp/htdocs/moodle/admin/amd/src/block_management_table.js
+...
+Warning: Task "eslint:amd" failed. Used --force, continuing.
+Running "rollup:dist" (rollup) task
+Done, but with warnings.
+
+Codigo de salida: 0 (Done, but with warnings)
+
+===== SHA256 amd/build DESPUES de grunt =====
+444c057020cf28472a6aaf0ec1704769224db7f0abe92a9ccdc25a3abc098032  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/comments.min.js
+e4091eaab8f856879e3f9141b087fdc244f798e007e0a0441f936a6c15345ff3  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/follow.min.js
+90e66a1976db515d62e065966b38ce1ccc6b91c30a92dfc35465f5bce3867116  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/reactions.min.js
+0dd3b665ed251e42017312dc29cc94ee9f5a28a4b70d5a453db3642949afe07a  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/report.min.js
+e3745ad238db65c4cfa1020da3eee4ee5b270e459d5a5dc05c95a9d080ac2fd4  /mnt/c/xampp/htdocs/moodle/local/chuspasocial/amd/build/wall.min.js
+
+===== mtime amd/build DESPUES =====
+total 52
+drwxrwxrwx 1 crackgol37 crackgol37 4096 2026-12-24 20:15:25.624048400 -0400 .
+drwxrwxrwx 1 crackgol37 crackgol37 4096 2026-12-10 17:44:50.000000000 -0400 ..
+-rwxrwxrwx 1 crackgol37 crackgol37 2113 2026-12-24 20:15:22.677010600 -0400 comments.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 6312 2026-12-24 20:15:22.659812600 -0400 comments.min.js.map
+-rwxrwxrwx 1 crackgol37 crackgol37 1372 2026-12-24 20:15:23.480085400 -0400 follow.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 2988 2026-12-24 20:15:23.446619200 -0400 follow.min.js.map
+-rwxrwxrwx 1 crackgol37 crackgol37 1348 2026-12-24 20:15:24.291925400 -0400 reactions.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 3720 2026-12-24 20:15:24.236231000 -0400 reactions.min.js.map
+-rwxrwxrwx 1 crackgol37 crackgol37 1995 2026-12-24 20:15:24.475017100 -0400 report.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 5228 2026-12-24 20:15:24.405207600 -0400 report.min.js.map
+-rwxrwxrwx 1 crackgol37 crackgol37 2490 2026-12-24 20:15:25.679738800 -0400 wall.min.js
+-rwxrwxrwx 1 crackgol37 crackgol37 4529 2026-12-24 20:15:25.627132100 -0400 wall.min.js.map

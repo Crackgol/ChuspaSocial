@@ -1,0 +1,38 @@
+===== FECHA DE EJECUCION =====
+2026-12-24T23:58:46Z
+
+===== BASE DE DATOS =====
+Nombre: moodle_ajax_1616
+Prefijo: mdl_
+
+===== CURSOS =====
+id=2 shortname=AJAX1 fullname=Curso AJAX
+id=3 shortname=AJAX2 fullname=Curso AJAX 2
+
+===== USUARIOS =====
+id=2 username=admin email=admin@example.com confirmed=1 suspended=0 deleted=0
+id=3 username=teacher1 email=teacher1@example.com confirmed=1 suspended=0 deleted=0
+id=4 username=student1 email=student1@example.com confirmed=1 suspended=0 deleted=0
+id=5 username=student2 email=student2@example.com confirmed=1 suspended=0 deleted=0
+
+===== MATRICULAS =====
+teacher1 -> AJAX1 (editingteacher): status=0
+student1 -> AJAX1 (student): status=0
+teacher1 -> AJAX2 (editingteacher): status=0
+student2 -> AJAX2 (student): status=0
+
+===== DATOS DE MURO =====
+AJAX1 posts=46
+AJAX2 posts=1
+Post A -> id=46 userid=3 courseid=2 content=Post A
+
+===== CONTADORES INICIALES =====
+comments=0 reactions=0 reports=0 follows=0
+
+===== CONFIGURACION RELEVANTE =====
+debug=32767
+debugdisplay=1
+guestloginbutton=1
+lang=en
+release=4.5.15 (Build: 20261005)
+version=2024100715

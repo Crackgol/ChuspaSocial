@@ -1,0 +1,65 @@
+# Evidencia SOC-AJAX-07
+
+- Fecha/hora (UTC): 2026-12-24T23:56:16.895Z
+- URL: http://localhost/moodle/local/chuspasocial/course.php?id=2
+
+## Pasos ejecutados
+1. Abrir course.php?id=2 como student1.
+2. Escribir "Comentario sin red" en el campo de comentario de Post A y activar modo Offline en Network.
+3. Pulsar Enter, esperar aproximadamente 6 segundos y desactivar Offline.
+
+## Observación
+No apareció la alerta [data-region="comment-error"] en ningún momento; el campo nunca se deshabilitó porque comments.js no está inicializado. No se agregó comentario.
+
+## Estado observado (resultado real)
+```json
+{
+  "a1segundo": {
+    "errorAlerts": 0,
+    "inputDisabled": false,
+    "inputValue": "Comentario sin red"
+  },
+  "a6segundos": {
+    "errorAlerts": 0,
+    "inputDisabled": false,
+    "inputValue": "Comentario sin red",
+    "commentsCount": 0
+  },
+  "addCommentRequests": 0
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "comentariosPostA": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-07.png
+
+## Estado asignado: Falla

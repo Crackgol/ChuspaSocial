@@ -1,0 +1,66 @@
+# Evidencia SOC-AJAX-06
+
+- Fecha/hora (UTC): 2026-12-24T23:56:08.040Z
+- URL: http://localhost/moodle/local/chuspasocial/course.php?id=2
+
+## Pasos ejecutados
+1. Abrir course.php?id=2 como student1.
+2. Escribir exactamente: <script>alert(1)</script> <b>Ñandú</b> & "comillas" en el campo de comentario de Post A y pulsar Enter.
+3. Observar lista de comentarios y posible alerta.
+4. Recargar la página y volver a observar el comentario.
+
+## Observación
+No se envió petición add_comment y el comentario no se agregó ni antes ni después de recargar; no apareció alerta. comments.js no está cargado.
+
+## Estado observado (resultado real)
+```json
+{
+  "beforeReload": {
+    "commentsCount": 0,
+    "inputValue": "<script>alert(1)</script> <b>Ñandú</b> & \"comillas\"",
+    "articleText": "Teacher One\n25 December 2026, 12:52 AM\nPost A\n 0 Report content\nComments\nNo comments yet",
+    "dialogs": []
+  },
+  "afterReload": {
+    "commentsCount": 0,
+    "articleText": "Teacher One\n25 December 2026, 12:52 AM\nPost A\n 0 Report content\nComments\nNo comments yet"
+  },
+  "addCommentRequests": 0
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "comentariosPostA": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-06-antes-recarga.png
+- SOC-AJAX-06-despues-recarga.png
+
+## Estado asignado: Falla

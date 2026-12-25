@@ -1,0 +1,57 @@
+# Evidencia SOC-AJAX-10
+
+- Fecha/hora (UTC): 2026-12-24T23:56:34.685Z
+- URL: http://localhost/moodle/local/chuspasocial/index.php
+
+## Pasos ejecutados
+1. Con student1 en index.php, abrir el modal de reporte de Post A.
+2. Pulsar el botón de enviar sin escribir nada.
+3. Escribir solo espacios ("   ") y pulsar de nuevo el botón de enviar.
+
+## Observación
+El modal permanece abierto, el textarea recibe la clase is-invalid y el foco en ambos intentos; no se envía ninguna petición report_item.
+
+## Estado observado (resultado real)
+```json
+{
+  "emptyCheck": {
+    "modalStillOpen": 1,
+    "invalidClass": true,
+    "focused": true
+  },
+  "spacesCheck": {
+    "modalStillOpen": 1,
+    "invalidClass": true,
+    "focused": true
+  },
+  "reportRequests": 0
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Capturas
+- SOC-AJAX-10.png
+
+## Estado asignado: Pasa

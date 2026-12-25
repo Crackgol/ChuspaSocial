@@ -1,0 +1,46 @@
+# Evidencia SOC-AJAX-13 (Después de ejecutar npx grunt amd)
+
+- Fecha/hora (UTC): 2026-12-25T00:16:14.745Z
+- URL: http://localhost/moodle/local/chuspasocial/profile.php?id=3
+
+## Pasos observados
+1. Se listó moodle/local/chuspasocial/amd/build/ (ver archivo de build correspondiente).
+2. Se ejecutó php admin/cli/purge_caches.php.
+3. Se inició sesión como student1 y se abrió profile.php?id=3 con Network abierto.
+4. No se pudo hacer clic: no existe botón [data-action="toggle-follow"] en el DOM.
+
+## Resultado real
+```json
+{
+  "fase": "Después de ejecutar npx grunt amd",
+  "url": "http://localhost/moodle/local/chuspasocial/profile.php?id=3",
+  "httpStatus": 200,
+  "followButtons": 0,
+  "clickAttempted": false,
+  "hasUndefinedFormatError": true,
+  "bodyExcerpt": "Skip to main content\nAJAXTEST\nHome\nDashboard\nMy courses\nChuspaSocial\nBooks\n1\nSO\nTeacher One\nWhoops \\ Exception \\ ErrorException (E_WARNING)\nUndefined property: stdClass::$format\n   COPY HIDE\nStack frames (2)\n1\nWhoops\\Exception\\ErrorException \n…\\local\\chuspasocial\\profile.php139\n0\n default_error_handler\n…\\local\\chuspasocial\\profile.php139\nC:\\xampp\\htdocs\\moodle\\local\\chuspasocial\\profile.php\n                'height' => 35,\n                'alt' => '',\n            ]);\n            $link = html_writer::link(\n                new moodle_url('/local/chuspasocial/profile.php', ['id' => $listuser['id']]),\n                s($listuser['fullname'])\n            );\n            echo html_writer::tag('li', $image . $link, ['class' => 'mb-2']);\n        }\n        echo html_writer::end_tag('ul');\n    } else {\n        echo $OUTPUT->notification(get_string('nothingtodisplay'), \\core\\output\\notification::NOTIFY_INFO);\n    }\n \n    echo $OUTPUT->paging_bar($total, $page, $perpage, new moodle_url($profileurl, ",
+  "amdModulesInPage": [],
+  "requests": [
+    {
+      "method": "GET",
+      "url": "http://localhost/moodle/local/chuspasocial/profile.php?id=3",
+      "info": null,
+      "postData": null
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "url": "http://localhost/moodle/local/chuspasocial/profile.php?id=3",
+      "info": null,
+      "body": "<!DOCTYPE html>\n\r\n<html  dir=\"ltr\" lang=\"en\" xml:lang=\"en\">\r\n<head>\r\n    <title>Teacher One | AJAXTEST</title>\r\n    <link rel=\"shortcut icon\" href=\"http://localhost/moodle/theme/image.php/boost/theme/1798157752/favicon\" />\r\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\" />\n<meta name=\"keywords\" content=\"moodle, Teacher One | AJAXTEST\" />\n<link rel=\"stylesheet\" type=\"text/css\" href=\"http://localhost/moodle/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple.css\" /><script id=\"firstthemesheet\" type=\"text/css\">/** Required in order to fix style inclusion problems in IE with YUI **/</script><link rel=\"stylesheet\" type=\"text/css\" href=\"http://localhost/moodle/theme/styles.php/boost/1798157752_1798156286/all\" />\n<script>\n//<![CDATA[\nvar M = {}; M.yui = {};\nM.pageloadstarttime = new Date();\nM.cfg = {\"wwwroot\":\"http:\\/\\/localhost\\/moodle\",\"apibase\":\"http:\\/\\/localhost\\/moodle\\/r.php\\/api\",\"homeurl\":{},\"sesskey\":\"DOMF5CsQGQ\",\"sessiontimeout\":\"28800\",\"sessiontimeoutwarning\":\"1200\",\"themerev\":\"1798157752\",\"slasharguments\":1,\"theme\":\"boost\",\"iconsystemmodule\":\"core\\/icon_system_fontawesome\",\"jsrev\":\"1798157752\",\"admin\":\"admin\",\"svgicons\":true,\"usertimezone\":\"Europe\\/Berlin\",\"language\":\"en\",\"courseId\":1,\"courseContextId\":2,\"contextid\":1,\"contextInstanceId\":0,\"langrev\":1798157752,\"templaterev\":\"1798157752\",\"siteId\":1,\"userId\":4,\"developerdebug\":true};var yui1ConfigFn = function(me) {if(/-skin|reset|fonts|grids|base/.test(me.name)){me.type='css';me.path=me.path.replace(/\\.js/,'.css');me.path=me.path.replace(/\\/yui2-skin/,'/assets/skins/sam/yui2-skin')}};\nvar yui2ConfigFn = function(me) {var parts=me.name.replace(/^moodle-/,'').split('-'),component=parts.shift(),module=parts[0],min='-min';if(/-(skin|core)$/.test(me.name)){parts.pop();me.type='css';min=''}\nif(module){var filename=parts.join('-');me.path=component+'/'+module+'/'+filename+min+'.'+me.type}else{me.path=component+'/'+component+'.'+me.type}};\nYUI_config = {\"debug\":true,\"base\":\"http:\\/\\/localhost\\/moodle\\/lib\\/yuilib\\/3.18.1\\/\",\"comboBase\":\"http:\\/\\/localhost\\/moodle\\/theme\\/yui_combo.php?\",\"combine\":true,\"filter\":\"RAW\",\"insertBefore\":\"firstthemesheet\",\"groups\":{\"yui2\":{\"base\":\"http:\\/\\/localhost\\/moodle\\/lib\\/yuilib\\/2in3\\/2.9.0\\/build\\/\",\"comboBase\":\"http:\\/\\/localhost\\/moodle\\/theme\\/yui_combo.php?\",\"combine\":true,\"ext\":false,\"root\":\"2in3\\/2.9.0\\/build\\/\",\"patterns\":{\"yui2-\":{\"group\":\"yui2\",\"configFn\":yui1ConfigFn}}},\"moodle\":{\"name\":\"moodle\",\"base\":\"http:\\/\\/localhost\\/moodle\\/theme\\/yui_combo.php?m\\/1798157752\\/\",\"combine\":true,\"comboBase\":\"http:\\/\\/localhost\\/moodle\\/theme\\/yui_combo.php?\",\"ext\":false,\"root\":\"m\\/1798157752\\/\",\"patterns\":{\"moodle-\":{\"group\":\"moodle\",\"configFn\":yui2ConfigFn}},\"filter\":\"DEBUG\",\"modules\":{\"moodle-core-actionmenu\":{\"requires\":[\"base\",\"event\",\"node-event-simulate\"]},\"moodle-core-blocks\":{\"requires\":[\"base\",\"node\",\"io\",\"dom\",\"dd\",\"dd-scroll\",\"moodle-core-dragdrop\",\"moodle-core-notification\"]},\"moodle-core-chooserdialogue\":{\"requires\":[\"base\",\"panel"
+    }
+  ],
+  "console": [],
+  "pageerrors": [],
+  "screenshot": "SOC-AJAX-13-despues-grunt.png"
+}
+```
+
+## Captura
+- SOC-AJAX-13-despues-grunt.png

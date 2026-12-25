@@ -1,0 +1,60 @@
+# Evidencia SOC-AJAX-08
+
+- Fecha/hora (UTC): 2026-12-24T23:56:22.678Z
+- URL: http://localhost/moodle/local/chuspasocial/profile.php?id=3
+
+## Pasos ejecutados
+1. Iniciar sesión como student1 y abrir profile.php?id=3 (teacher1) con captura de Network.
+2. Buscar y hacer clic en el botón de seguir.
+3. Hacer clic de nuevo en el mismo botón.
+
+## Observación
+profile.php muestra una página de error de Moodle por "Undefined property: stdClass::$format" y no existe ningún botón [data-action="toggle-follow"]; tampoco se inicializa el módulo follow.js. No se pudo ejecutar ningún clic.
+
+## Estado observado (resultado real)
+```json
+{
+  "httpStatus": 200,
+  "url": "http://localhost/moodle/local/chuspasocial/profile.php?id=3",
+  "followButtons": 0,
+  "hasUndefinedPropertyError": true,
+  "bodyExcerpt": "Skip to main content\nAJAXTEST\nHome\nDashboard\nMy courses\nChuspaSocial\nBooks\n1\nSO\nTeacher One\nWhoops \\ Exception \\ ErrorException (E_WARNING)\nUndefined property: stdClass::$format\n   COPY HIDE\nStack frames (2)\n1\nWhoops\\Exception\\ErrorException \n…\\local\\chuspasocial\\profile.php139\n0\n default_error_handler\n…\\local\\chuspasocial\\profile.php139\nC:\\xampp\\htdocs\\moodle\\local\\chuspasocial\\profile.php\n                'height' => 35,\n                'alt' => '',\n            ]);\n            $link = html_writer::link(\n                new moodle_url('/local/chuspasocial/profile.php', ['id' => $listuser['id']]),\n                s($listuser['fullname'])\n            );\n            echo html_writer::tag('li', $image . $link, ['class' => 'mb-2']);\n        }\n        echo html_writer::end_tag('ul');\n    } else {\n        echo $OUTPUT->notification(get_string('nothingtodisplay'), \\core\\output\\notification::NOTIFY_INFO);\n    }\n \n    echo $OUTPUT->paging_bar($total, $page, $perpage, new moodle_url($profileurl, ['list' => $list]));\n}\n \nforeach ($posts as $post) {\n    echo html_writer::start_div('local-chuspasocial-post');\n    echo html_writer::div(format_text($post->content, $post->format, ['context' => $con",
+  "amdModules": [],
+  "clickResult": "No ejecutado: no existe botón [data-action=\"toggle-follow\"] en el DOM."
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "followsStudent1": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-08.png
+
+## Estado asignado: Falla

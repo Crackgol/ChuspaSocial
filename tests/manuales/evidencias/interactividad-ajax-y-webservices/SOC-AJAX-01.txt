@@ -1,0 +1,67 @@
+# Evidencia SOC-AJAX-01
+
+- Fecha/hora (UTC): 2026-12-24T23:55:48.467Z
+- URL: http://localhost/moodle/local/chuspasocial/course.php?id=2
+
+## Pasos ejecutados
+1. Iniciar sesión como student1 y abrir course.php?id=2 (AJAX1) con captura de Network.
+2. En Console ejecutar window.__sinrecarga = true.
+3. Hacer clic una vez en el botón [data-action="toggle-reaction"] de Post A (postid 46).
+
+## Observación
+No se cargó ningún módulo AMD local_chuspasocial en course.php; el clic no disparó petición AJAX ni modificó la interfaz.
+
+## Estado observado (resultado real)
+```json
+{
+  "antes": {
+    "pressed": "false",
+    "count": "0",
+    "url": "http://localhost/moodle/local/chuspasocial/course.php?id=2",
+    "amdModules": []
+  },
+  "despues": {
+    "pressed": "false",
+    "count": "0",
+    "sinrecarga": true,
+    "toggleReactionRequests": 0
+  },
+  "requestsToggleReaction": []
+}
+```
+
+## Solicitudes AJAX capturadas (Network)
+```json
+[]
+```
+
+## Respuestas AJAX capturadas (HTTP/body)
+```json
+[]
+```
+
+## Consola del navegador
+```json
+[]
+```
+
+## Errores de página / diálogos
+```json
+{
+  "pageerrors": [],
+  "dialogs": []
+}
+```
+
+## Verificación en base de datos
+```json
+{
+  "reaccionesPostA": "0",
+  "reaccionStudent1PostA": "0"
+}
+```
+
+## Capturas
+- SOC-AJAX-01.png
+
+## Estado asignado: Falla
